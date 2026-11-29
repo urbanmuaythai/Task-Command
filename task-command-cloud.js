@@ -29,6 +29,15 @@
     editRequest: async () => {},
     postRequestUpdate: async () => {},
     deleteRequest: async () => {},
+    // Projects (Monday-style boards) and the people tasks can be assigned to
+    staffId: "",
+    projects: [],
+    people: [],
+    assignRequest: async () => {},
+    moveRequest: async () => {},
+    addProject: async () => {},
+    editProject: async () => {},
+    deleteProject: async () => {},
   };
   window.TaskCommandCloud = api;
 
@@ -244,7 +253,7 @@
     setStatus("Loading workspace…", "syncing");
     const { data: member, error: memberError } = await client
       .from("tc_members")
-      .select("workspace_id,role,display_name")
+      .select("workspace_id,staff_id,role,display_name")
       .eq("workspace_id", config.workspaceId)
       .maybeSingle(); // RLS only returns the signed-in staff member's own row
     if (memberError) throw memberError;
@@ -266,6 +275,7 @@
     api.role = member.role;
     api.userId = currentUser.id;
     api.displayName = member.display_name || currentUser.email || "Team member";
+    api.staffId = member.staff_id || "";
     setSignedInUi();
 
     const { data: tasks, error: taskError } = await client
@@ -421,6 +431,11 @@
         { event: "*", schema: "public", table: "tc_request_updates" },
         queueRequestReload,
       )
+      .on(
+        "postgres_changes",
+        { event: "*", schema: "public", table: "tc_projects" },
+        queueRequestReload,
+      )
       .subscribe();
   }
 
@@ -440,12 +455,24 @@
     const { data: requests, error } = await client
       .from("tc_requests")
       .select(
-        "id,title,details,link,priority,due_date,status,created_by,created_by_name,last_update,last_update_by_name,last_update_at,completed_at,created_at,updated_at",
+        "id,title,details,link,priority,due_date,status,created_by,created_by_name,last_update,last_update_by_name,last_update_at,completed_at,created_at,updated_at,project_id,assigned_to,assigned_to_name",
       )
       .eq("workspace_id", config.workspaceId)
       .order("updated_at", { ascending: false })
       .limit(500);
     if (error) throw error;
+    const [{ data: projects, error: projectError }, { data: people, error: peopleError }] =
+      await Promise.all([
+        client
+          .from("tc_projects")
+          .select("id,name,description,color,due_date,status,position,created_by,created_by_name,created_at")
+          .eq("workspace_id", config.workspaceId)
+          .order("position", { ascending: true })
+          .order("created_at", { ascending: true }),
+        client.rpc("tc_people", { ws: config.workspaceId }),
+      ]);
+    if (projectError) throw projectError;
+    if (peopleError) throw peopleError;
     const ids = (requests || []).map((row) => row.id);
     const updates = new Map();
     for (let i = 0; i < ids.length; i += 100) {
@@ -461,13 +488,15 @@
       }
     }
     api.requests = requests || [];
+    api.projects = projects || [];
+    api.people = people || [];
     api.requestUpdates = updates;
     api.requestsLoaded = true;
     if (typeof render === "function") render();
   }
 
   function requireConnection() {
-    if (!api.connected) throw Error("Sign in to use Mel Review.");
+    if (!api.connected) throw Error("Sign in to use Projects.");
   }
 
   async function logUpdate(requestId, status, note) {
@@ -495,11 +524,18 @@
         status: "todo",
         created_by: api.userId,
         created_by_name: api.displayName,
+        project_id: fields.projectId || null,
+        ...ownerFields(fields.assignedTo),
       })
       .select("id")
       .single();
     if (error) throw error;
-    await logUpdate(data.id, "todo", "Request added.");
+    const owner = personName(fields.assignedTo);
+    await logUpdate(
+      data.id,
+      "todo",
+      owner ? `Task added. Owner: ${owner}.` : "Task added.",
+    );
     await loadRequests();
   };
 
@@ -513,10 +549,12 @@
         link: fields.link || null,
         priority: fields.priority === "high" ? "high" : "normal",
         due_date: fields.dueDate || null,
+        project_id: fields.projectId || null,
+        ...ownerFields(fields.assignedTo),
       })
       .eq("id", id);
     if (error) throw error;
-    await logUpdate(id, null, "Request details edited.");
+    await logUpdate(id, null, "Task details edited.");
     await loadRequests();
   };
 
@@ -538,6 +576,94 @@
       .eq("id", id);
     if (error) throw error;
     await logUpdate(id, status, note);
+    await loadRequests();
+  };
+
+  function personName(staffId) {
+    return api.people.find((p) => p.staff_id === staffId)?.display_name || "";
+  }
+  function ownerFields(staffId) {
+    return staffId
+      ? { assigned_to: staffId, assigned_to_name: personName(staffId) || "Team member" }
+      : { assigned_to: null, assigned_to_name: "" };
+  }
+
+  api.assignRequest = async (id, staffId) => {
+    requireConnection();
+    const { error } = await client
+      .from("tc_requests")
+      .update(ownerFields(staffId))
+      .eq("id", id);
+    if (error) throw error;
+    const name = personName(staffId);
+    await logUpdate(
+      id,
+      null,
+      !staffId
+        ? "Owner removed."
+        : staffId === api.staffId
+          ? `${name || api.displayName} took this on.`
+          : `Assigned to ${name}.`,
+    );
+    await loadRequests();
+  };
+
+  api.moveRequest = async (id, projectId) => {
+    requireConnection();
+    const { error } = await client
+      .from("tc_requests")
+      .update({ project_id: projectId || null })
+      .eq("id", id);
+    if (error) throw error;
+    const name = api.projects.find((p) => p.id === projectId)?.name;
+    await logUpdate(id, null, name ? `Moved to ${name}.` : "Moved to General.");
+    await loadRequests();
+  };
+
+  function projectRow(fields) {
+    return {
+      name: fields.name,
+      description: fields.description || "",
+      color: /^#[0-9a-f]{6}$/i.test(fields.color || "") ? fields.color : "#c8102e",
+      due_date: fields.dueDate || null,
+      status: fields.status === "done" ? "done" : "active",
+    };
+  }
+
+  api.addProject = async (fields) => {
+    requireConnection();
+    const position =
+      Math.max(0, ...api.projects.map((p) => Number(p.position) || 0)) + 1;
+    const { data, error } = await client
+      .from("tc_projects")
+      .insert({
+        workspace_id: config.workspaceId,
+        ...projectRow(fields),
+        position,
+        created_by: api.userId,
+        created_by_name: api.displayName,
+      })
+      .select("id")
+      .single();
+    if (error) throw error;
+    await loadRequests();
+    return data.id;
+  };
+
+  api.editProject = async (id, fields) => {
+    requireConnection();
+    const { error } = await client
+      .from("tc_projects")
+      .update(projectRow(fields))
+      .eq("id", id);
+    if (error) throw error;
+    await loadRequests();
+  };
+
+  api.deleteProject = async (id) => {
+    requireConnection();
+    const { error } = await client.from("tc_projects").delete().eq("id", id);
+    if (error) throw error;
     await loadRequests();
   };
 
@@ -660,6 +786,9 @@
       api.requests = [];
       api.requestUpdates = new Map();
       api.requestsLoaded = false;
+      api.staffId = "";
+      api.projects = [];
+      api.people = [];
       if (realtimeChannel) client.removeChannel(realtimeChannel);
       realtimeChannel = null;
       setLocalUi("Signed out · local preview");

@@ -822,6 +822,377 @@
           grid-template-columns: 1fr;
         }
       }
+      /* ---- Projects: Monday-style boards (29 Nov 2026) ---- */
+      .pj-chips {
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+        margin-bottom: 12px;
+      }
+      .pj-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        background: var(--panel);
+        color: var(--text);
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        padding: 6px 12px;
+        font-size: 11px;
+        min-height: 34px;
+      }
+      .pj-chip:hover {
+        border-color: rgba(255, 255, 255, 0.3);
+      }
+      .pj-chip.on {
+        border-color: var(--pj, var(--gold));
+        background: color-mix(in srgb, var(--pj, var(--gold)) 16%, var(--panel));
+      }
+      .pj-chip.finished {
+        opacity: 0.7;
+      }
+      .pj-chip .dot {
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: var(--pj, var(--muted));
+        flex: none;
+      }
+      .pj-chip small {
+        color: var(--muted);
+        font-size: 10px;
+      }
+      .pj-chip.add {
+        border-style: dashed;
+        color: var(--gold);
+      }
+      .pj-tools {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        align-items: center;
+        margin-bottom: 14px;
+        font-size: 11px;
+        color: var(--muted);
+      }
+      .pj-tools label {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .pj-tools .seg {
+        margin-left: auto;
+      }
+      .pj-group {
+        --pj: var(--gold);
+        border: 1px solid var(--line);
+        border-left: 4px solid var(--pj);
+        border-radius: 12px;
+        background: rgba(24, 28, 55, 0.6);
+        margin-bottom: 16px;
+        overflow: hidden;
+      }
+      .pj-head {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr) auto auto;
+        gap: 12px;
+        align-items: center;
+        padding: 12px 14px;
+      }
+      .pj-toggle {
+        background: none;
+        border: 0;
+        color: var(--pj);
+        font-size: 14px;
+        width: 28px;
+        height: 28px;
+        border-radius: 6px;
+        transition: transform 0.2s;
+      }
+      .pj-group.collapsed .pj-toggle {
+        transform: rotate(-90deg);
+      }
+      .pj-head h3 {
+        font: 22px/1.1 "Bebas Neue";
+        letter-spacing: 0.4px;
+        color: var(--pj);
+      }
+      .pj-head p {
+        font-size: 10px;
+        color: var(--muted);
+        margin-top: 2px;
+        overflow-wrap: anywhere;
+      }
+      .pj-head-meta {
+        display: grid;
+        gap: 5px;
+        justify-items: end;
+        font-size: 10px;
+        color: var(--muted);
+        min-width: 150px;
+      }
+      .pj-head-meta .overdue {
+        color: #ff9aab;
+      }
+      .pj-battery {
+        display: flex;
+        width: 150px;
+        height: 8px;
+        border-radius: 4px;
+        overflow: hidden;
+        background: rgba(255, 255, 255, 0.08);
+      }
+      .pj-battery i {
+        display: block;
+        height: 100%;
+      }
+      .pj-group.collapsed .pj-body {
+        display: none;
+      }
+      .pj-row {
+        display: grid;
+        grid-template-columns: minmax(0, 2.4fr) 130px 140px 96px minmax(0, 2fr);
+        gap: 10px;
+        align-items: center;
+        padding: 7px 14px;
+        border-top: 1px solid var(--line);
+        font-size: 11px;
+      }
+      .pj-row:hover {
+        background: rgba(255, 255, 255, 0.025);
+      }
+      .pj-row.pj-th {
+        font-size: 9px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        color: var(--muted);
+        padding-top: 6px;
+        padding-bottom: 6px;
+      }
+      .pj-row.pj-th:hover {
+        background: none;
+      }
+      .pj-row.s-done .pj-title {
+        color: var(--muted);
+        text-decoration: line-through;
+        text-decoration-color: rgba(255, 255, 255, 0.25);
+      }
+      .pj-name {
+        display: flex;
+        align-items: flex-start;
+        gap: 6px;
+        background: none;
+        border: 0;
+        color: var(--text);
+        text-align: left;
+        padding: 4px 0;
+        min-width: 0;
+        flex-wrap: wrap;
+      }
+      .pj-caret {
+        color: var(--muted);
+        transition: transform 0.2s;
+        flex: none;
+        width: 12px;
+      }
+      .pj-row.open .pj-caret {
+        transform: rotate(90deg);
+        color: var(--gold);
+      }
+      .pj-title {
+        font-weight: 600;
+        overflow-wrap: anywhere;
+        flex: 1 1 60%;
+      }
+      .pj-name .badges {
+        flex-basis: 100%;
+        padding-left: 18px;
+        margin: 0;
+      }
+      .pj-cell {
+        min-width: 0;
+      }
+      .pj-cell select {
+        width: 100%;
+        padding: 6px 8px;
+        font-size: 11px;
+      }
+      .pj-cell-label {
+        display: none;
+      }
+      .pj-status {
+        font-weight: 700;
+        text-align: center;
+        border: 0;
+        color: #fff;
+      }
+      .st-todo {
+        background: #565b7d;
+      }
+      .st-doing {
+        background: #d9822b;
+      }
+      .st-waiting {
+        background: #d23a52;
+      }
+      .st-review {
+        background: #3f7fe0;
+      }
+      .st-done {
+        background: #0f9f63;
+      }
+      .pj-status option {
+        background: var(--bg);
+        color: var(--text);
+      }
+      .pj-due.overdue {
+        color: #ff9aab;
+        font-weight: 600;
+      }
+      .pj-owner.mine {
+        border-color: rgba(245, 185, 33, 0.6);
+        color: var(--gold);
+      }
+      .pj-latest {
+        color: var(--muted);
+        font-size: 10px;
+        overflow-wrap: anywhere;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+      .pj-latest b {
+        color: var(--text);
+        font-weight: 600;
+      }
+      .pj-detail {
+        padding: 4px 14px 14px 32px;
+        background: rgba(0, 0, 0, 0.15);
+      }
+      .pj-detail .task.req {
+        margin: 0;
+      }
+      .pj-detail .task.req details {
+        margin-top: 8px;
+      }
+      .pj-quick {
+        display: flex;
+        gap: 8px;
+        padding: 9px 14px 12px;
+        border-top: 1px solid var(--line);
+      }
+      .pj-quick input {
+        flex: 1;
+        background: transparent;
+        border-style: dashed;
+      }
+      .pj-quick input:focus {
+        background: var(--bg);
+        border-style: solid;
+      }
+      .pj-empty {
+        padding: 14px;
+        border-top: 1px solid var(--line);
+        color: var(--muted);
+        font-size: 11px;
+      }
+      .badge.pj-badge {
+        color: var(--pj);
+        border-color: color-mix(in srgb, var(--pj) 55%, transparent);
+      }
+      .badge.owner-badge {
+        color: var(--text);
+      }
+      .badge.owner-badge.none {
+        color: var(--muted);
+        border-style: dashed;
+      }
+      .req-take {
+        margin-top: 8px;
+      }
+      .pj-swatches {
+        border: 0;
+        padding: 0;
+        margin: 0;
+      }
+      .pj-swatches legend {
+        font-size: 11px;
+        color: var(--muted);
+        margin-bottom: 6px;
+      }
+      #projectColors {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      #projectColors label {
+        position: relative;
+        display: block;
+      }
+      #projectColors input {
+        position: absolute;
+        opacity: 0;
+        inset: 0;
+      }
+      #projectColors span {
+        display: block;
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        background: var(--sw);
+        border: 2px solid transparent;
+        box-shadow: inset 0 0 0 2px var(--panel);
+      }
+      #projectColors input:checked + span {
+        border-color: #fff;
+      }
+      #projectColors input:focus-visible + span {
+        outline: 2px solid var(--gold);
+        outline-offset: 2px;
+      }
+      @media (max-width: 860px) {
+        .pj-row.pj-th {
+          display: none;
+        }
+        .pj-row {
+          grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr) auto;
+          gap: 8px 10px;
+          padding: 10px 12px;
+        }
+        .pj-name {
+          grid-column: 1 / -1;
+        }
+        .pj-latest {
+          grid-column: 1 / -1;
+          padding-left: 18px;
+        }
+        .pj-cell-label {
+          display: block;
+          font-size: 8px;
+          text-transform: uppercase;
+          letter-spacing: 0.5px;
+          color: var(--muted);
+          margin-bottom: 2px;
+        }
+        .pj-due {
+          align-self: end;
+        }
+        .pj-head {
+          grid-template-columns: auto minmax(0, 1fr) auto;
+        }
+        .pj-head-meta {
+          grid-column: 2 / -1;
+          justify-items: start;
+          min-width: 0;
+        }
+        .pj-detail {
+          padding: 4px 10px 12px;
+        }
+        .pj-tools .seg {
+          margin-left: 0;
+        }
+      }
       .catalog-task {
         padding: 17px;
         border: 1px solid var(--line);
@@ -1203,7 +1574,7 @@
           <button class="btn on" data-view="day">Day plan</button
           ><button class="btn" data-view="week">Week overview</button
           ><button class="btn" data-view="review">
-            Mel Review<span id="melCount"></span></button
+            Projects<span id="melCount"></span></button
           ><button class="btn" data-view="catalog">Task library</button>
         </div>
         <div class="group">
@@ -1314,7 +1685,7 @@
       </footer>
     </div>
     <dialog id="requestDialog">
-      <h2 id="requestDialogTitle">Add a request</h2>
+      <h2 id="requestDialogTitle">Add a task</h2>
       <form id="requestForm">
         <input type="hidden" name="id" />
         <label
@@ -1337,6 +1708,10 @@
             </select></label
           >
         </div>
+        <div class="form-row">
+          <label>Project<select name="projectId" id="requestProject"></select></label
+          ><label>Owner<select name="assignedTo" id="requestOwner"></select></label>
+        </div>
         <label
           >Link (optional)<input
             name="link"
@@ -1346,10 +1721,56 @@
         <p class="auth-status" id="requestStatus" role="status"></p>
         <div class="group">
           <button class="btn gold" type="submit" id="requestSubmit">
-            Add request
+            Add task
           </button>
           <button class="btn" type="button" data-close="requestDialog">
             Cancel
+          </button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="projectDialog">
+      <h2 id="projectDialogTitle">New project</h2>
+      <form id="projectForm">
+        <input type="hidden" name="id" />
+        <label
+          >Project name<input
+            name="name"
+            maxlength="120"
+            required
+            placeholder="e.g. Gala Awards Night"
+        /></label>
+        <label
+          >What it’s for (optional)<textarea
+            name="description"
+            maxlength="2000"
+            rows="3"
+            placeholder="The goal, key dates, where the files live…"
+          ></textarea>
+        </label>
+        <div class="form-row">
+          <label>Due date (optional)<input name="dueDate" type="date" /></label
+          ><label id="projectStatusField"
+            >Status<select name="status">
+              <option value="active">Active</option>
+              <option value="done">Finished</option>
+            </select></label
+          >
+        </div>
+        <fieldset class="pj-swatches">
+          <legend>Colour</legend>
+          <div id="projectColors"></div>
+        </fieldset>
+        <p class="auth-status" id="projectStatus" role="status"></p>
+        <div class="group">
+          <button class="btn gold" type="submit" id="projectSubmit">
+            Create project
+          </button>
+          <button class="btn" type="button" data-close="projectDialog">
+            Cancel
+          </button>
+          <button class="btn danger" type="button" id="projectDelete" hidden>
+            Delete project
           </button>
         </div>
       </form>
@@ -2938,14 +3359,102 @@
           </div>
         </article>`;
       }
-      // ---- Mel Review: requests Mel (or Ram) adds, tracked until Mel signs off ----
+      // ---- Projects: tasks anyone (Mel too) adds, grouped by project, each with an owner ----
+      // Rows live in tc_requests; Mel still signs off anything set to "Ready for Mel".
       const requestLabels = {
         todo: "To do",
         doing: "In progress",
-        waiting: "Waiting",
+        waiting: "Waiting / stuck",
         review: "Ready for Mel",
         done: "Done",
       };
+      const statusColors = {
+        todo: "#565b7d",
+        doing: "#d9822b",
+        waiting: "#d23a52",
+        review: "#3f7fe0",
+        done: "#0f9f63",
+      };
+      const projectColors = [
+        "#c8102e",
+        "#f5b921",
+        "#3f7fe0",
+        "#0f9f63",
+        "#a25ddc",
+        "#ff7a59",
+        "#22b8cf",
+        "#e85d9e",
+      ];
+      const PJ_UI_KEY = "um_task_command_projects_ui";
+      const pjDefaults = {
+        project: "all",
+        owner: "all",
+        layout: "table",
+        hideDone: false,
+        collapsed: [],
+      };
+      let pjUi = { ...pjDefaults };
+      try {
+        pjUi = {
+          ...pjDefaults,
+          ...JSON.parse(localStorage.getItem(PJ_UI_KEY) || "{}"),
+        };
+        if (!Array.isArray(pjUi.collapsed)) pjUi.collapsed = [];
+      } catch (e) {}
+      function savePjUi() {
+        try {
+          localStorage.setItem(PJ_UI_KEY, JSON.stringify(pjUi));
+        } catch (e) {}
+      }
+      const pjOpenRows = new Set();
+      const pjDrafts = {};
+      function allProjects() {
+        return requestCloud().projects || [];
+      }
+      function projectPeople() {
+        return requestCloud().people || [];
+      }
+      function projectById(id) {
+        return id ? allProjects().find((p) => p.id === id) : null;
+      }
+      function sortedProjects() {
+        return allProjects()
+          .slice()
+          .sort(
+            (a, b) =>
+              (a.status === "done") - (b.status === "done") ||
+              (a.position || 0) - (b.position || 0) ||
+              a.created_at.localeCompare(b.created_at),
+          );
+      }
+      function ownerOptions(selected) {
+        const me = requestCloud().staffId;
+        return (
+          `<option value="">No owner yet</option>` +
+          projectPeople()
+            .map(
+              (p) =>
+                `<option value="${esc(p.staff_id)}"${p.staff_id === selected ? " selected" : ""}>${esc(p.display_name)}${p.staff_id === me ? " (me)" : ""}</option>`,
+            )
+            .join("")
+        );
+      }
+      function ownerBadge(q) {
+        return q.assigned_to
+          ? `<span class="badge owner-badge">Owner: ${esc(q.assigned_to_name || "Team member")}</span>`
+          : `<span class="badge owner-badge none">No owner yet</span>`;
+      }
+      function projectOptions(selected) {
+        return (
+          `<option value="">General (no project)</option>` +
+          sortedProjects()
+            .map(
+              (p) =>
+                `<option value="${esc(p.id)}"${p.id === selected ? " selected" : ""}>${esc(p.name)}${p.status === "done" ? " (finished)" : ""}</option>`,
+            )
+            .join("")
+        );
+      }
       function requestCloud() {
         return window.TaskCommandCloud || {};
       }
@@ -2985,7 +3494,7 @@
           minute: "2-digit",
         }).format(then);
       }
-      function requestMarkup(q) {
+      function requestMarkup(q, opts = {}) {
         const history = requestHistory(q.id);
         const reviewer = isReviewer();
         const closable = canCloseRequest(q);
@@ -2998,23 +3507,30 @@
         const signOff =
           q.status === "review"
             ? reviewer
-              ? `<div class="review-actions"><label>Mel’s note<textarea maxlength="2000" data-req-signoff-note placeholder="Required if it needs more work; optional when approving."></textarea></label><div class="group"><button type="button" class="btn small danger req-more-work">Needs more work</button><button type="button" class="btn small gold req-approve">Approve – done</button></div></div>`
+              ? `<div class="review-actions"><label>Mel’s note<textarea maxlength="2000" data-req-signoff-note data-draft="so:${esc(q.id)}" placeholder="Required if it needs more work; optional when approving.">${esc(pjDrafts["so:" + q.id] || "")}</textarea></label><div class="group"><button type="button" class="btn small danger req-more-work">Needs more work</button><button type="button" class="btn small gold req-approve">Approve – done</button></div></div>`
               : '<p class="req-hint">Waiting for Mel to sign off.</p>'
             : "";
         const editor = editable
-          ? `<div class="group"><button type="button" class="btn small req-edit">Edit request</button><button type="button" class="btn small danger req-delete">Delete</button></div>`
-          : "";
+          ? `<div class="group"><button type="button" class="btn small req-edit">Edit task</button><button type="button" class="btn small danger req-delete">Delete</button></div>`
+          : `<div class="group"><button type="button" class="btn small req-edit">Edit task</button></div>`;
+        const project = projectById(q.project_id);
+        const me = requestCloud().staffId;
+        const take =
+          me && q.assigned_to !== me && q.status !== "done"
+            ? `<button type="button" class="btn small gold req-take">Assign to me</button>`
+            : "";
         return `<article class="task req ${esc(q.status)}${overdue ? " overdue-req" : ""}" data-req="${esc(q.id)}">
           <div>
-            <div class="t-head"><h3>${esc(q.title)}</h3></div>
-            <div class="badges"><span class="badge${fromMel ? " from-mel" : ""}">Added by ${esc(q.created_by_name)}</span>${q.status === "waiting" ? '<span class="badge req-waiting">Waiting</span>' : ""}${q.status === "done" ? '<span class="badge req-done">Done</span>' : ""}${q.priority === "high" ? '<span class="badge high">High priority</span>' : ""}${q.due_date ? `<span class="badge${overdue ? " overdue" : ""}">${overdue ? "Overdue · " : "Due "}${esc(dateLabel(q.due_date, { weekday: "short", day: "numeric", month: "short" }))}</span>` : ""}</div>
+            ${opts.inTable ? "" : `<div class="t-head"><h3>${esc(q.title)}</h3></div>`}
+            <div class="badges">${opts.inTable ? "" : `${project ? `<span class="badge pj-badge" style="--pj:${esc(project.color)}">${esc(project.name)}</span>` : ""}${ownerBadge(q)}`}<span class="badge${fromMel ? " from-mel" : ""}">Added by ${esc(q.created_by_name)}</span>${q.status === "waiting" ? '<span class="badge req-waiting">Waiting</span>' : ""}${q.status === "done" ? '<span class="badge req-done">Done</span>' : ""}${q.priority === "high" ? '<span class="badge high">High priority</span>' : ""}${q.due_date ? `<span class="badge${overdue ? " overdue" : ""}">${overdue ? "Overdue · " : "Due "}${esc(dateLabel(q.due_date, { weekday: "short", day: "numeric", month: "short" }))}</span>` : ""}</div>
             ${q.details ? `<p>${esc(q.details)}</p>` : ""}
             ${q.link && safeUrl(q.link) ? `<div class="task-links"><a href="${esc(safeUrl(q.link))}" target="_blank" rel="noopener">Open link ↗</a></div>` : ""}
             <div class="req-latest">${q.last_update ? `<strong>Latest:</strong> ${esc(q.last_update)}<small>${esc(q.last_update_by_name)} · ${esc(whenLabel(q.last_update_at))}</small>` : `<span class="req-hint">No progress update yet · added ${esc(whenLabel(q.created_at))}</span>`}</div>
+            ${take}
             ${signOff}
-            <details><summary>Update progress &amp; history (${history.length})</summary><div class="editor">
-              <div class="row"><label>Status<select data-req-status>${statusChoices.map((s) => `<option value="${s}"${s === q.status ? " selected" : ""}>${requestLabels[s]}</option>`).join("")}</select></label></div>
-              <label>Progress update<textarea maxlength="2000" data-req-note placeholder="Where is this at? What’s next? Who are you waiting on?"></textarea></label>
+            <details${opts.inTable ? " open" : ""}><summary>Update progress &amp; history (${history.length})</summary><div class="editor">
+              <div class="row"><label>Status<select data-req-status>${statusChoices.map((s) => `<option value="${s}"${s === q.status ? " selected" : ""}>${requestLabels[s]}</option>`).join("")}</select></label>${opts.inTable ? "" : `<label>Owner<select data-req-owner>${ownerOptions(q.assigned_to)}</select></label>`}</div>
+              <label>Progress update<textarea maxlength="2000" data-req-note data-draft="note:${esc(q.id)}" placeholder="Where is this at? What’s next? Who are you waiting on?">${esc(pjDrafts["note:" + q.id] || "")}</textarea></label>
               <div class="group"><button type="button" class="btn small gold req-post">Post update</button></div>
               ${!closable && q.status !== "done" ? '<p class="req-hint">When it’s finished, set it to “Ready for Mel” so she can sign it off.</p>' : ""}
               <ul class="req-history">${history
@@ -3030,37 +3546,176 @@
           </div>
         </article>`;
       }
-      function renderRequests(holder) {
-        const cloud = requestCloud();
-        if (!cloud.connected) {
-          holder.innerHTML =
-            '<p class="empty">Sign in to see Mel’s requests. They are shared between Ram and Mel.</p>';
-          return;
-        }
-        if (!cloud.requestsLoaded) {
-          holder.innerHTML = '<p class="empty">Loading requests…</p>';
-          return;
-        }
+      function requestOwnerMatch(q) {
+        const me = requestCloud().staffId;
+        if (pjUi.owner === "all") return true;
+        if (pjUi.owner === "me") return Boolean(me) && q.assigned_to === me;
+        if (pjUi.owner === "none") return !q.assigned_to;
+        return q.assigned_to === pjUi.owner;
+      }
+      function requestSearchMatch(q) {
         const search = $("search").value.toLowerCase().trim();
-        const list = allRequests().filter(
-          (q) =>
-            !search ||
-            [q.title, q.details, q.last_update, q.created_by_name]
-              .join(" ")
-              .toLowerCase()
-              .includes(search),
+        return (
+          !search ||
+          [
+            q.title,
+            q.details,
+            q.last_update,
+            q.created_by_name,
+            q.assigned_to_name,
+            projectById(q.project_id)?.name,
+          ]
+            .join(" ")
+            .toLowerCase()
+            .includes(search)
         );
-        const byDue = (a, b) =>
+      }
+      function requestProjectMatch(q) {
+        if (pjUi.project === "all") return true;
+        if (pjUi.project === "none") return !projectById(q.project_id);
+        return q.project_id === pjUi.project;
+      }
+      // Requests in the chosen project + owner filter (ignores search and Hide done).
+      function scopedRequests() {
+        return allRequests().filter(
+          (q) => requestProjectMatch(q) && requestOwnerMatch(q),
+        );
+      }
+      function byDue(a, b) {
+        return (
           (b.priority === "high") - (a.priority === "high") ||
           (a.due_date || "9999").localeCompare(b.due_date || "9999") ||
-          a.created_at.localeCompare(b.created_at);
-        const done = list
-          .filter((q) => q.status === "done")
-          .sort((a, b) =>
-            (b.completed_at || b.updated_at).localeCompare(
-              a.completed_at || a.updated_at,
+          a.created_at.localeCompare(b.created_at)
+        );
+      }
+      function byDoneDate(a, b) {
+        return (b.completed_at || b.updated_at).localeCompare(
+          a.completed_at || a.updated_at,
+        );
+      }
+      function shortDate(date) {
+        return dateLabel(date, { weekday: "short", day: "numeric", month: "short" });
+      }
+      function statusChoicesFor(q) {
+        const closable = canCloseRequest(q);
+        return Object.keys(requestLabels).filter(
+          (s) => s !== "done" || closable || q.status === "done",
+        );
+      }
+      function batteryMarkup(list) {
+        if (!list.length) return '<div class="pj-battery"></div>';
+        const counts = {};
+        list.forEach((q) => (counts[q.status] = (counts[q.status] || 0) + 1));
+        return `<div class="pj-battery" role="img" aria-label="${esc(
+          Object.keys(requestLabels)
+            .filter((s) => counts[s])
+            .map((s) => `${counts[s]} ${requestLabels[s]}`)
+            .join(", "),
+        )}">${["done", "review", "doing", "waiting", "todo"]
+          .filter((s) => counts[s])
+          .map(
+            (s) =>
+              `<i style="width:${(counts[s] / list.length) * 100}%;background:${statusColors[s]}" title="${esc(requestLabels[s])}: ${counts[s]}"></i>`,
+          )
+          .join("")}</div>`;
+      }
+      function rowMarkup(q) {
+        const overdue = requestOverdue(q);
+        const open = pjOpenRows.has(q.id);
+        const me = requestCloud().staffId;
+        const fromMel = /^mel/i.test(q.created_by_name);
+        const badges = [
+          q.priority === "high" ? '<span class="badge high">High</span>' : "",
+          fromMel ? '<span class="badge from-mel">From Mel</span>' : "",
+        ].join("");
+        const latest = q.last_update
+          ? `<b>${esc(q.last_update_by_name)}:</b> ${esc(q.last_update)}`
+          : "—";
+        return `<div class="pj-row s-${esc(q.status)}${open ? " open" : ""}" data-req-row="${esc(q.id)}">
+            <button type="button" class="pj-name" aria-expanded="${open}"><span class="pj-caret" aria-hidden="true">▸</span><span class="pj-title">${esc(q.title)}</span>${badges ? `<span class="badges">${badges}</span>` : ""}</button>
+            <label class="pj-cell"><span class="pj-cell-label">Owner</span><select class="pj-owner${q.assigned_to && q.assigned_to === me ? " mine" : ""}" aria-label="Owner of ${esc(q.title)}">${ownerOptions(q.assigned_to)}</select></label>
+            <label class="pj-cell"><span class="pj-cell-label">Status</span><select class="pj-status st-${esc(q.status)}" aria-label="Status of ${esc(q.title)}">${statusChoicesFor(q)
+              .map(
+                (s) =>
+                  `<option value="${s}"${s === q.status ? " selected" : ""}>${requestLabels[s]}</option>`,
+              )
+              .join("")}</select></label>
+            <span class="pj-cell pj-due${overdue ? " overdue" : ""}"><span class="pj-cell-label">Due</span>${q.due_date ? `${overdue ? "Overdue · " : ""}${esc(shortDate(q.due_date))}` : "—"}</span>
+            <span class="pj-cell pj-latest">${latest}</span>
+          </div>${open ? `<div class="pj-detail">${requestMarkup(q, { inTable: true })}</div>` : ""}`;
+      }
+      function groupMarkup(project, list) {
+        const key = project ? project.id : "none";
+        const collapsed = pjUi.collapsed.includes(key);
+        const done = list.filter((q) => q.status === "done");
+        const open = list.filter((q) => q.status !== "done").sort(byDue);
+        const rows = [...open, ...(pjUi.hideDone ? [] : done.sort(byDoneDate))];
+        const name = project ? project.name : "General";
+        const desc = project
+          ? project.description
+          : "Tasks that aren’t part of a project yet.";
+        const overdueProject =
+          project?.due_date && project.status !== "done" && project.due_date < today();
+        return `<section class="pj-group${collapsed ? " collapsed" : ""}" style="--pj:${esc(project?.color || "#a7adcb")}" data-group="${esc(key)}">
+          <header class="pj-head">
+            <button type="button" class="pj-toggle" aria-expanded="${!collapsed}" aria-label="Show or hide ${esc(name)}">▾</button>
+            <div><h3>${esc(name)}${project?.status === "done" ? " · finished" : ""}</h3>${desc ? `<p>${esc(desc)}</p>` : ""}</div>
+            <div class="pj-head-meta">${project?.due_date ? `<span class="${overdueProject ? "overdue" : ""}">Due ${esc(shortDate(project.due_date))}</span>` : ""}<span>${done.length}/${list.length} done${open.length ? ` · ${open.length} open` : ""}</span>${batteryMarkup(list)}</div>
+            ${project ? `<button type="button" class="btn small" data-edit-project="${esc(project.id)}">Edit</button>` : "<span></span>"}
+          </header>
+          <div class="pj-body">
+            <div class="pj-row pj-th" aria-hidden="true"><span>Task</span><span>Owner</span><span>Status</span><span>Due</span><span>Latest update</span></div>
+            ${rows.map(rowMarkup).join("") || `<p class="pj-empty">${list.length ? "All done here. Untick “Hide done” to see them." : "No tasks yet. Add the first one below."}</p>`}
+            <form class="pj-quick" data-quick="${esc(project?.id || "")}"><input data-draft="qa:${esc(key)}" maxlength="160" placeholder="+ Add a task to ${esc(name)}" aria-label="New task in ${esc(name)}" value="${esc(pjDrafts["qa:" + key] || "")}" /><button class="btn small gold" type="submit">Add</button></form>
+          </div>
+        </section>`;
+      }
+      function projectChipsMarkup() {
+        const all = allRequests();
+        const openIn = (fn) => all.filter((q) => q.status !== "done" && fn(q)).length;
+        const general = all.filter((q) => !projectById(q.project_id));
+        const chip = (value, label, count, color = "", extra = "") =>
+          `<button type="button" class="pj-chip${pjUi.project === value ? " on" : ""}${extra}" data-project-filter="${esc(value)}"${color ? ` style="--pj:${esc(color)}"` : ""} aria-pressed="${pjUi.project === value}">${color ? '<span class="dot"></span>' : ""}${esc(label)}<small>${count}</small></button>`;
+        return `<div class="pj-chips">${[
+          chip("all", "All projects", openIn(() => true)),
+          ...sortedProjects().map((p) =>
+            chip(
+              p.id,
+              p.name,
+              openIn((q) => q.project_id === p.id),
+              p.color,
+              p.status === "done" ? " finished" : "",
             ),
-          );
+          ),
+          general.length || pjUi.project === "none"
+            ? chip("none", "General", openIn((q) => !projectById(q.project_id)), "#a7adcb")
+            : "",
+          '<button type="button" class="pj-chip add" id="newProject">+ New project</button>',
+        ].join("")}</div>`;
+      }
+      function projectToolsMarkup() {
+        const me = requestCloud().staffId;
+        const owners = [
+          ["all", "Everyone"],
+          ...(me ? [["me", "My tasks"]] : []),
+          ["none", "No owner yet"],
+          ...projectPeople()
+            .filter((p) => p.staff_id !== me)
+            .map((p) => [p.staff_id, p.display_name]),
+        ];
+        return `<div class="pj-tools">
+          <label>Show<select id="pjOwner">${owners
+            .map(
+              ([v, l]) =>
+                `<option value="${esc(v)}"${pjUi.owner === v ? " selected" : ""}>${esc(l)}</option>`,
+            )
+            .join("")}</select></label>
+          <label><input type="checkbox" id="pjHideDone"${pjUi.hideDone ? " checked" : ""} /> Hide done</label>
+          <div class="group seg" aria-label="Layout"><button type="button" class="btn small${pjUi.layout === "table" ? " on" : ""}" data-pj-layout="table" aria-pressed="${pjUi.layout === "table"}">Table</button><button type="button" class="btn small${pjUi.layout === "board" ? " on" : ""}" data-pj-layout="board" aria-pressed="${pjUi.layout === "board"}">Status board</button></div>
+        </div>`;
+      }
+      function boardMarkup(list) {
+        const done = list.filter((q) => q.status === "done").sort(byDoneDate);
         const columns = [
           ["To do", "Not started", list.filter((q) => q.status === "todo").sort(byDue)],
           [
@@ -3071,81 +3726,283 @@
               .sort(byDue),
           ],
           ["Ready for Mel", "Needs Mel’s sign-off", list.filter((q) => q.status === "review").sort(byDue)],
-          ["Done", done.length > 15 ? "Latest 15" : "Signed off", done.slice(0, 15)],
+          ...(pjUi.hideDone
+            ? []
+            : [["Done", done.length > 15 ? "Latest 15" : "Signed off", done.slice(0, 15)]]),
         ];
-        holder.innerHTML = `<div class="req-board">${columns
+        return `<div class="req-board">${columns
           .map(
             ([title, hint, cards]) =>
-              `<section class="review-column"><h3>${title} · ${cards.length}<small>${esc(hint)}</small></h3>${cards.map(requestMarkup).join("") || '<p class="empty">Nothing here.</p>'}</section>`,
+              `<section class="review-column"><h3>${title} · ${cards.length}<small>${esc(hint)}</small></h3>${cards.map((q) => requestMarkup(q)).join("") || '<p class="empty">Nothing here.</p>'}</section>`,
           )
           .join("")}</div>`;
-        holder.querySelectorAll("[data-req]").forEach((card) => {
-          const q = allRequests().find((x) => x.id === card.dataset.req);
-          if (!q) return;
-          const run = async (work, message) => {
-            card.querySelectorAll("button").forEach((b) => (b.disabled = true));
-            try {
-              await work();
-              if (message) notify(message);
-            } catch (error) {
-              console.error("Request update failed", error);
-              notify(error.message || "Unable to save this request.");
-              card.querySelectorAll("button").forEach((b) => (b.disabled = false));
-            }
+      }
+      function renderRequests(holder) {
+        const cloud = requestCloud();
+        if (!cloud.connected) {
+          holder.innerHTML =
+            '<p class="empty">Sign in to see the projects. They are shared between Ram and Mel.</p>';
+          return;
+        }
+        if (!cloud.requestsLoaded) {
+          holder.innerHTML = '<p class="empty">Loading projects…</p>';
+          return;
+        }
+        if (
+          !["all", "none"].includes(pjUi.project) &&
+          !projectById(pjUi.project)
+        )
+          pjUi.project = "all";
+        if (
+          !["all", "me", "none"].includes(pjUi.owner) &&
+          !projectPeople().some((p) => p.staff_id === pjUi.owner)
+        )
+          pjUi.owner = "all";
+        const search = $("search").value.trim();
+        const list = scopedRequests().filter(requestSearchMatch);
+        let body;
+        if (pjUi.layout === "board") {
+          body = boardMarkup(list);
+        } else {
+          const filtering = pjUi.owner !== "all" || Boolean(search);
+          const groups = [];
+          for (const p of sortedProjects()) {
+            if (pjUi.project !== "all" && pjUi.project !== p.id) continue;
+            const items = list.filter((q) => q.project_id === p.id);
+            if (pjUi.project === "all" && filtering && !items.length) continue;
+            groups.push(groupMarkup(p, items));
+          }
+          if (pjUi.project === "all" || pjUi.project === "none") {
+            const items = list.filter((q) => !projectById(q.project_id));
+            if (items.length || pjUi.project === "none") groups.push(groupMarkup(null, items));
+          }
+          body =
+            groups.join("") ||
+            (allProjects().length
+              ? '<p class="empty">No tasks match this filter.</p>'
+              : '<p class="empty">No projects yet. Choose “+ New project” to start one, e.g. “Gala Awards Night”.</p>');
+        }
+        holder.innerHTML = projectChipsMarkup() + projectToolsMarkup() + body;
+        bindProjectView(holder);
+      }
+      function runRequestAction(scope, work, message) {
+        scope.querySelectorAll("button, select").forEach((b) => (b.disabled = true));
+        return work()
+          .then(() => {
+            if (message) notify(message);
+          })
+          .catch((error) => {
+            console.error("Task update failed", error);
+            notify(error.message || "Unable to save this task.");
+            render();
+          });
+      }
+      function bindProjectView(holder) {
+        const cloud = requestCloud();
+        holder.oninput = (e) => {
+          const key = e.target.dataset?.draft;
+          if (key) pjDrafts[key] = e.target.value;
+        };
+        holder.querySelectorAll("[data-project-filter]").forEach(
+          (b) =>
+            (b.onclick = () => {
+              pjUi.project = b.dataset.projectFilter;
+              savePjUi();
+              render();
+            }),
+        );
+        $("newProject").onclick = () => openProjectDialog();
+        $("pjOwner").onchange = (e) => {
+          pjUi.owner = e.target.value;
+          savePjUi();
+          render();
+        };
+        $("pjHideDone").onchange = (e) => {
+          pjUi.hideDone = e.target.checked;
+          savePjUi();
+          render();
+        };
+        holder.querySelectorAll("[data-pj-layout]").forEach(
+          (b) =>
+            (b.onclick = () => {
+              pjUi.layout = b.dataset.pjLayout;
+              savePjUi();
+              render();
+            }),
+        );
+        holder.querySelectorAll("[data-edit-project]").forEach(
+          (b) =>
+            (b.onclick = () =>
+              openProjectDialog(projectById(b.dataset.editProject))),
+        );
+        holder.querySelectorAll(".pj-group").forEach((group) => {
+          const key = group.dataset.group;
+          group.querySelector(".pj-toggle").onclick = () => {
+            pjUi.collapsed = pjUi.collapsed.includes(key)
+              ? pjUi.collapsed.filter((k) => k !== key)
+              : [...pjUi.collapsed, key];
+            savePjUi();
+            render();
           };
-          card.querySelector(".req-post").onclick = () => {
-            const status = card.querySelector("[data-req-status]").value;
-            const note = card.querySelector("[data-req-note]").value.trim();
-            if (status === q.status && !note) {
-              notify("Write an update or change the status first.");
-              return;
-            }
-            if (status === "done" && !canCloseRequest(q)) {
-              notify("Set it to “Ready for Mel” so she can sign it off.");
-              return;
-            }
-            run(
-              () => cloud.postRequestUpdate(q.id, status, note),
-              "Update posted.",
+          const quick = group.querySelector(".pj-quick");
+          quick.onsubmit = (e) => {
+            e.preventDefault();
+            const input = quick.querySelector("input");
+            const title = input.value.trim();
+            if (!title) return;
+            const draftKey = input.dataset.draft;
+            delete pjDrafts[draftKey];
+            runRequestAction(
+              quick,
+              async () => {
+                try {
+                  await cloud.addRequest({
+                    title,
+                    projectId: quick.dataset.quick || "",
+                    assignedTo: defaultOwner(),
+                  });
+                } catch (error) {
+                  pjDrafts[draftKey] = title;
+                  throw error;
+                }
+                setTimeout(() => {
+                  const again = document.querySelector(
+                    `[data-draft="${CSS.escape(draftKey)}"]`,
+                  );
+                  again?.focus();
+                });
+              },
+              "Task added.",
             );
           };
-          const approve = card.querySelector(".req-approve");
-          if (approve)
-            approve.onclick = () =>
-              run(
-                () =>
-                  cloud.postRequestUpdate(
-                    q.id,
-                    "done",
-                    card.querySelector("[data-req-signoff-note]").value.trim() ||
-                      "Approved – done.",
-                  ),
-                "Signed off.",
-              );
-          const moreWork = card.querySelector(".req-more-work");
-          if (moreWork)
-            moreWork.onclick = () => {
-              const note = card
-                .querySelector("[data-req-signoff-note]")
-                .value.trim();
-              if (!note) {
-                notify("Add a note saying what still needs doing.");
-                return;
-              }
-              run(
-                () => cloud.postRequestUpdate(q.id, "doing", note),
-                "Sent back with your note.",
-              );
-            };
-          const edit = card.querySelector(".req-edit");
-          if (edit) edit.onclick = () => openRequestDialog(q);
-          const remove = card.querySelector(".req-delete");
-          if (remove)
-            remove.onclick = () => {
-              if (!confirm(`Delete “${q.title}” and its history?`)) return;
-              run(() => cloud.deleteRequest(q.id), "Request deleted.");
-            };
         });
+        holder.querySelectorAll("[data-req-row]").forEach((row) => {
+          const q = allRequests().find((x) => x.id === row.dataset.reqRow);
+          if (!q) return;
+          row.querySelector(".pj-name").onclick = () => {
+            if (pjOpenRows.has(q.id)) pjOpenRows.delete(q.id);
+            else pjOpenRows.add(q.id);
+            render();
+          };
+          row.querySelector(".pj-owner").onchange = (e) =>
+            runRequestAction(
+              row,
+              () => cloud.assignRequest(q.id, e.target.value),
+              e.target.value ? "Owner updated." : "Owner removed.",
+            );
+          row.querySelector(".pj-status").onchange = (e) =>
+            runRequestAction(
+              row,
+              () => cloud.postRequestUpdate(q.id, e.target.value, ""),
+              e.target.value === "review"
+                ? "Sent to Mel for sign-off."
+                : "Status updated.",
+            );
+        });
+        holder.querySelectorAll("[data-req]").forEach((card) => {
+          const q = allRequests().find((x) => x.id === card.dataset.req);
+          if (q) bindRequestCard(card, q);
+        });
+      }
+      // Owner for a brand-new task: Ram (owner role) takes his own tasks;
+      // Mel's new tasks start with no owner so the team can pick them up.
+      function defaultOwner() {
+        const cloud = requestCloud();
+        return cloud.role === "owner" ? cloud.staffId || "" : "";
+      }
+      function bindRequestCard(card, q) {
+        const cloud = requestCloud();
+        const run = (work, message) => runRequestAction(card, work, message);
+        const clearDrafts = () => {
+          delete pjDrafts["note:" + q.id];
+          delete pjDrafts["so:" + q.id];
+        };
+        card.querySelector(".req-post").onclick = () => {
+          const status = card.querySelector("[data-req-status]").value;
+          const note = card.querySelector("[data-req-note]").value.trim();
+          if (status === q.status && !note) {
+            notify("Write an update or change the status first.");
+            return;
+          }
+          if (status === "done" && !canCloseRequest(q)) {
+            notify("Set it to “Ready for Mel” so she can sign it off.");
+            return;
+          }
+          run(async () => {
+            await cloud.postRequestUpdate(q.id, status, note);
+            clearDrafts();
+          }, "Update posted.");
+        };
+        const owner = card.querySelector("[data-req-owner]");
+        if (owner)
+          owner.onchange = () =>
+            run(() => cloud.assignRequest(q.id, owner.value), "Owner updated.");
+        const take = card.querySelector(".req-take");
+        if (take)
+          take.onclick = () =>
+            run(
+              () => cloud.assignRequest(q.id, cloud.staffId),
+              "It’s yours. Mel can still see it.",
+            );
+        const approve = card.querySelector(".req-approve");
+        if (approve)
+          approve.onclick = () =>
+            run(async () => {
+              await cloud.postRequestUpdate(
+                q.id,
+                "done",
+                card.querySelector("[data-req-signoff-note]").value.trim() ||
+                  "Approved – done.",
+              );
+              clearDrafts();
+            }, "Signed off.");
+        const moreWork = card.querySelector(".req-more-work");
+        if (moreWork)
+          moreWork.onclick = () => {
+            const note = card
+              .querySelector("[data-req-signoff-note]")
+              .value.trim();
+            if (!note) {
+              notify("Add a note saying what still needs doing.");
+              return;
+            }
+            run(async () => {
+              await cloud.postRequestUpdate(q.id, "doing", note);
+              clearDrafts();
+            }, "Sent back with your note.");
+          };
+        const edit = card.querySelector(".req-edit");
+        if (edit) edit.onclick = () => openRequestDialog(q);
+        const remove = card.querySelector(".req-delete");
+        if (remove)
+          remove.onclick = () => {
+            if (!confirm(`Delete “${q.title}” and its history?`)) return;
+            run(() => cloud.deleteRequest(q.id), "Task deleted.");
+          };
+      }
+      function openProjectDialog(p = null) {
+        const form = $("projectForm");
+        form.reset();
+        form.elements.id.value = p?.id || "";
+        form.elements.name.value = p?.name || "";
+        form.elements.description.value = p?.description || "";
+        form.elements.dueDate.value = p?.due_date || "";
+        form.elements.status.value = p?.status || "active";
+        const used = allProjects().map((x) => x.color);
+        const color =
+          p?.color || projectColors.find((c) => !used.includes(c)) || projectColors[0];
+        $("projectColors").innerHTML = projectColors
+          .map(
+            (c, i) =>
+              `<label title="Colour ${i + 1}"><input type="radio" name="color" value="${c}"${c === color ? " checked" : ""} aria-label="Colour ${i + 1}" /><span style="--sw:${c}"></span></label>`,
+          )
+          .join("");
+        $("projectStatusField").hidden = !p;
+        $("projectDelete").hidden = !p;
+        $("projectDialogTitle").textContent = p ? "Edit project" : "New project";
+        $("projectSubmit").textContent = p ? "Save changes" : "Create project";
+        $("projectStatus").textContent = "";
+        $("projectDialog").showModal();
       }
       function openRequestDialog(q = null) {
         const form = $("requestForm");
@@ -3156,8 +4013,15 @@
         form.elements.dueDate.value = q?.due_date || "";
         form.elements.priority.value = q?.priority || "normal";
         form.elements.link.value = q?.link || "";
-        $("requestDialogTitle").textContent = q ? "Edit request" : "Add a request";
-        $("requestSubmit").textContent = q ? "Save changes" : "Add request";
+        const projectId = q
+          ? q.project_id || ""
+          : projectById(pjUi.project)?.id || "";
+        $("requestProject").innerHTML = projectOptions(projectId);
+        $("requestOwner").innerHTML = ownerOptions(
+          q ? q.assigned_to || "" : defaultOwner(),
+        );
+        $("requestDialogTitle").textContent = q ? "Edit task" : "Add a task";
+        $("requestSubmit").textContent = q ? "Save changes" : "Add task";
         $("requestStatus").textContent = "";
         $("requestDialog").showModal();
       }
@@ -3388,24 +4252,20 @@
       }
       function renderStats() {
         if (view === "review") {
-          const open = openRequests();
-          const weekAgo = new Date(Date.now() - 7 * 86400000).toISOString();
+          const scoped = scopedRequests();
+          const open = scoped.filter((q) => q.status !== "done");
+          const me = requestCloud().staffId;
           $("stats").innerHTML = [
-            [open.length, "Open requests"],
+            [open.length, "Open tasks"],
+            [
+              open.filter((q) => me && q.assigned_to === me).length,
+              "Assigned to me",
+            ],
             [
               open.filter((q) => q.status === "review").length,
               "Ready for Mel",
             ],
-            [
-              open.filter(requestOverdue).length,
-              "Overdue",
-            ],
-            [
-              allRequests().filter(
-                (q) => q.status === "done" && (q.completed_at || "") >= weekAgo,
-              ).length,
-              "Done in the last 7 days",
-            ],
+            [open.filter(requestOverdue).length, "Overdue"],
           ]
             .map(
               ([value, title]) =>
@@ -3542,7 +4402,7 @@
             : view === "week"
               ? "Your week at a glance"
               : view === "review"
-                ? "Mel Review"
+                ? "Projects"
                 : "Recurring task library";
         $("panelMeta").textContent =
           view === "day"
@@ -3550,15 +4410,14 @@
             : view === "week"
               ? "Open a day to work through its plan. Unfinished tasks stay on their original date."
               : view === "review"
-                ? "Requests Mel adds for Ram, from start to sign-off. Open a card to post a progress update; set it to “Ready for Mel” when it’s finished."
+                ? "Every project and its tasks, shared by Ram and Mel. Anyone can add a task. Pick an owner (or “Assign to me”), post where it’s at, and set it to “Ready for Mel” when it’s finished."
                 : "Your recurring work, approved workflows and saved links.";
         document.querySelectorAll("[data-view]").forEach((b) => {
           b.classList.toggle("on", b.dataset.view === view);
           b.setAttribute("aria-pressed", b.dataset.view === view);
         });
         document.body.classList.toggle("review-mode", view === "review");
-        $("addTask").textContent =
-          view === "review" ? "+ Add request" : "+ Add task";
+        $("addTask").textContent = "+ Add task";
         const openCount = openRequests().length;
         $("melCount").textContent = openCount ? ` · ${openCount}` : "";
         renderStats();
@@ -3603,6 +4462,8 @@
           dueDate: validDate(f.dueDate.value) ? f.dueDate.value : "",
           priority: f.priority.value,
           link: f.link.value.trim() ? safeUrl(f.link.value.trim()) : "",
+          projectId: f.projectId.value,
+          assignedTo: f.assignedTo.value,
         };
         if (!fields.title) return;
         if (f.link.value.trim() && !fields.link) {
@@ -3616,13 +4477,66 @@
           if (f.id.value) await cloud.editRequest(f.id.value, fields);
           else await cloud.addRequest(fields);
           $("requestDialog").close();
-          notify(f.id.value ? "Request updated." : "Request added.");
+          notify(f.id.value ? "Task updated." : "Task added.");
         } catch (error) {
           console.error("Request save failed", error);
           $("requestStatus").textContent =
-            error.message || "Unable to save this request.";
+            error.message || "Unable to save this task.";
         } finally {
           $("requestSubmit").disabled = false;
+        }
+      };
+      $("projectForm").onsubmit = async (e) => {
+        e.preventDefault();
+        const f = $("projectForm").elements;
+        const fields = {
+          name: f.name.value.trim(),
+          description: f.description.value.trim(),
+          dueDate: validDate(f.dueDate.value) ? f.dueDate.value : "",
+          status: f.status.value,
+          color: $("projectForm").querySelector('[name="color"]:checked')?.value,
+        };
+        if (!fields.name) return;
+        $("projectSubmit").disabled = true;
+        $("projectStatus").textContent = "Saving…";
+        try {
+          const cloud = window.TaskCommandCloud || {};
+          if (f.id.value) {
+            await cloud.editProject(f.id.value, fields);
+          } else {
+            pjUi.project = await cloud.addProject(fields);
+            savePjUi();
+            render();
+          }
+          $("projectDialog").close();
+          notify(f.id.value ? "Project updated." : "Project created. Add its tasks below.");
+        } catch (error) {
+          console.error("Project save failed", error);
+          $("projectStatus").textContent =
+            error.message || "Unable to save this project.";
+        } finally {
+          $("projectSubmit").disabled = false;
+        }
+      };
+      $("projectDelete").onclick = async () => {
+        const id = $("projectForm").elements.id.value;
+        const p = projectById(id);
+        if (!p) return;
+        const count = allRequests().filter((q) => q.project_id === id).length;
+        if (
+          !confirm(
+            `Delete the project “${p.name}”?` +
+              (count ? ` Its ${count} task${count === 1 ? "" : "s"} will move to General.` : ""),
+          )
+        )
+          return;
+        try {
+          await (window.TaskCommandCloud || {}).deleteProject(id);
+          $("projectDialog").close();
+          notify("Project deleted.");
+        } catch (error) {
+          $("projectStatus").textContent =
+            error.message || "Unable to delete this project.";
         }
       };
       $("addTask").onclick = () => {
