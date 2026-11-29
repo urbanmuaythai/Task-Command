@@ -1193,6 +1193,39 @@
           margin-left: 0;
         }
       }
+      .task.pj-day {
+        border-left: 3px solid var(--pj);
+      }
+      .task.pj-day .badge.pj-badge {
+        color: var(--pj);
+      }
+      .task.pj-day .pj-status {
+        width: 128px;
+        padding: 5px 6px;
+        font-size: 10px;
+        border-radius: 7px;
+        flex: none;
+      }
+      .task.pj-day.s-done h3 {
+        color: var(--muted);
+        text-decoration: line-through;
+      }
+      .pj-late {
+        color: #ff9aab;
+        font-weight: 600;
+      }
+      .pj-day-latest {
+        font-size: 11px;
+        color: var(--muted);
+        margin-top: 6px;
+        overflow-wrap: anywhere;
+      }
+      .pj-day-latest b {
+        color: var(--text);
+      }
+      .task.pj-day .group {
+        margin-top: 8px;
+      }
       .catalog-task {
         padding: 17px;
         border: 1px solid var(--line);
@@ -3980,6 +4013,90 @@
             run(() => cloud.deleteRequest(q.id), "Task deleted.");
           };
       }
+      // ---- Day plan: my project tasks due on the chosen date (overdue ones show on today) ----
+      function myProjectTasksFor(date) {
+        const cloud = requestCloud();
+        if (!cloud.connected || !cloud.requestsLoaded || !cloud.staffId) return [];
+        const isToday = date === today();
+        const q = $("search").value.toLowerCase().trim();
+        const filter = $("statusFilter").value;
+        return allRequests()
+          .filter((r) => r.assigned_to === cloud.staffId && r.due_date)
+          .filter(
+            (r) =>
+              r.due_date === date ||
+              (isToday && r.status !== "done" && r.due_date < date),
+          )
+          .filter(
+            (r) =>
+              filter === "all" ||
+              (filter === "open" ? r.status !== "done" : r.status === filter),
+          )
+          .filter(
+            (r) =>
+              !q ||
+              [r.title, r.details, r.last_update, projectById(r.project_id)?.name]
+                .join(" ")
+                .toLowerCase()
+                .includes(q),
+          )
+          .sort(
+            (a, b) =>
+              (a.status === "done") - (b.status === "done") ||
+              a.due_date.localeCompare(b.due_date) ||
+              byDue(a, b),
+          );
+      }
+      function projectDueMarkup(date) {
+        const list = myProjectTasksFor(date);
+        if (!list.length) return "";
+        const open = list.filter((r) => r.status !== "done").length;
+        return `<div class="section-label">Your project tasks due · ${open} open</div>${list
+          .map((r) => {
+            const p = projectById(r.project_id);
+            const overdue = r.due_date < date && r.status !== "done";
+            return `<article class="task pj-day s-${esc(r.status)}" data-pj-day="${esc(r.id)}" style="--pj:${esc(p?.color || "#a7adcb")}">
+              <div class="time-col">Due<small>${overdue ? `<span class="pj-late">Overdue · ${esc(shortDate(r.due_date))}</span>` : "This day"}</small></div>
+              <div>
+                <div class="t-head"><h3>${esc(r.title)}</h3><select class="pj-status st-${esc(r.status)}" aria-label="Status of ${esc(r.title)}">${statusChoicesFor(r)
+                  .map(
+                    (s) =>
+                      `<option value="${s}"${s === r.status ? " selected" : ""}>${requestLabels[s]}</option>`,
+                  )
+                  .join("")}</select></div>
+                <div class="badges"><span class="badge pj-badge">${esc(p?.name || "General")}</span>${r.priority === "high" ? '<span class="badge high">High priority</span>' : ""}${/^mel/i.test(r.created_by_name) ? '<span class="badge from-mel">From Mel</span>' : ""}</div>
+                ${r.last_update ? `<p class="pj-day-latest"><b>${esc(r.last_update_by_name)}:</b> ${esc(r.last_update)}</p>` : ""}
+                <div class="group"><button type="button" class="btn small pj-open">Open in Projects</button></div>
+              </div>
+            </article>`;
+          })
+          .join("")}`;
+      }
+      function bindProjectDue(holder) {
+        const cloud = requestCloud();
+        holder.querySelectorAll("[data-pj-day]").forEach((card) => {
+          const r = allRequests().find((x) => x.id === card.dataset.pjDay);
+          if (!r) return;
+          card.querySelector(".pj-status").onchange = (e) =>
+            runRequestAction(
+              card,
+              () => cloud.postRequestUpdate(r.id, e.target.value, ""),
+              e.target.value === "review" ? "Sent to Mel for sign-off." : "Status updated.",
+            );
+          card.querySelector(".pj-open").onclick = () => {
+            view = "review";
+            pjUi.project = r.project_id && projectById(r.project_id) ? r.project_id : "all";
+            pjUi.layout = "table";
+            pjUi.collapsed = pjUi.collapsed.filter((k) => k !== (r.project_id || "none"));
+            savePjUi();
+            pjOpenRows.add(r.id);
+            render();
+            document
+              .querySelector(`[data-req-row="${CSS.escape(r.id)}"]`)
+              ?.scrollIntoView({ block: "center", behavior: "smooth" });
+          };
+        });
+      }
       function openProjectDialog(p = null) {
         const form = $("projectForm");
         form.reset();
@@ -4070,7 +4187,8 @@
           return;
         } else {
           const all = currentItems().filter(matches);
-          holder.innerHTML = all.length
+          const projectDue = projectDueMarkup(selected);
+          holder.innerHTML = projectDue + (all.length
             ? '<div class="section-label">' +
               esc(dateLabel(selected)) +
               " · timed plan</div>" +
@@ -4106,7 +4224,8 @@
               (definitions(selected).length
                 ? "No tasks match this filter."
                 : "No recurring work scheduled for this date. Add a personal task, or choose a weekday.") +
-              "</div>";
+              "</div>");
+          bindProjectDue(holder);
         }
         holder.querySelectorAll(".task[data-key]").forEach((row) => {
           const key = row.dataset.key;
