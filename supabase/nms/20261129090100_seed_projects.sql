@@ -8,7 +8,11 @@ with ws as (
   select '2ac84d5d-65c8-494b-8c0f-d5e25b52ff22'::uuid as id
 ),
 ram as (
-  select s.id as staff_id, s.auth_user_id as user_id from public.staff s where s.username = 'ram'::citext
+  -- Ram's staff row has no auth_user_id; use the username login (ram@staff…) he signs in with.
+  select s.id as staff_id,
+         coalesce(s.auth_user_id,
+                  (select u.id from auth.users u where u.email = 'ram@staff.urbanmuaythai.com')) as user_id
+  from public.staff s where s.username = 'ram'::citext
 ),
 mel as (
   select s.id as staff_id from public.staff s where s.username = 'melissa.urban'::citext
