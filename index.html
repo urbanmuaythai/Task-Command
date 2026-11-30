@@ -1226,6 +1226,30 @@
       .task.pj-day .group {
         margin-top: 8px;
       }
+      .pj-banner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        flex-wrap: wrap;
+        padding: 10px 14px;
+        margin-bottom: 14px;
+        border: 1px solid rgba(63, 127, 224, 0.5);
+        background: rgba(63, 127, 224, 0.12);
+        border-radius: 10px;
+        font-size: 11px;
+      }
+      .pj-daycount {
+        display: block;
+        color: var(--gold);
+        font-weight: 600;
+      }
+      .pj-week {
+        color: var(--gold);
+      }
+      .pj-week b {
+        color: var(--text);
+      }
       .catalog-task {
         padding: 17px;
         border: 1px solid var(--line);
@@ -3501,16 +3525,25 @@
         return allRequests().filter((q) => q.status !== "done");
       }
       function requestOverdue(q) {
-        return Boolean(q.due_date && q.status !== "done" && q.due_date < today());
+        // Tasks waiting for Mel's sign-off aren't late on the owner's side.
+        return Boolean(
+          q.due_date && !["done", "review"].includes(q.status) && q.due_date < today(),
+        );
       }
       // Who may mark a request Done: the person who added it, or Mel (reviewer).
-      function canCloseRequest(q) {
+      // "Added by me" also matches by name: Ram signs in with two logins.
+      function addedByMe(q) {
         const cloud = requestCloud();
-        return q.created_by === cloud.userId || isReviewer();
+        return (
+          q.created_by === cloud.userId ||
+          (Boolean(cloud.displayName) && q.created_by_name === cloud.displayName)
+        );
+      }
+      function canCloseRequest(q) {
+        return addedByMe(q) || isReviewer();
       }
       function canEditRequest(q) {
-        const cloud = requestCloud();
-        return q.created_by === cloud.userId || cloud.role === "owner";
+        return addedByMe(q) || requestCloud().role === "owner";
       }
       function whenLabel(iso) {
         if (!iso) return "";
@@ -3584,6 +3617,7 @@
         if (pjUi.owner === "all") return true;
         if (pjUi.owner === "me") return Boolean(me) && q.assigned_to === me;
         if (pjUi.owner === "none") return !q.assigned_to;
+        if (pjUi.owner === "review") return q.status === "review";
         return q.assigned_to === pjUi.owner;
       }
       function requestSearchMatch(q) {
@@ -3731,6 +3765,7 @@
         const owners = [
           ["all", "Everyone"],
           ...(me ? [["me", "My tasks"]] : []),
+          ["review", "Ready for Mel"],
           ["none", "No owner yet"],
           ...projectPeople()
             .filter((p) => p.staff_id !== me)
@@ -3746,6 +3781,18 @@
           <label><input type="checkbox" id="pjHideDone"${pjUi.hideDone ? " checked" : ""} /> Hide done</label>
           <div class="group seg" aria-label="Layout"><button type="button" class="btn small${pjUi.layout === "table" ? " on" : ""}" data-pj-layout="table" aria-pressed="${pjUi.layout === "table"}">Table</button><button type="button" class="btn small${pjUi.layout === "board" ? " on" : ""}" data-pj-layout="board" aria-pressed="${pjUi.layout === "board"}">Status board</button></div>
         </div>`;
+      }
+      function signOffBannerMarkup() {
+        const waiting = allRequests().filter(
+          (q) => q.status === "review" && requestProjectMatch(q),
+        ).length;
+        if (!waiting) return "";
+        const plural = waiting === 1 ? " is" : "s are";
+        if (pjUi.owner === "review")
+          return `<div class="pj-banner"><span>Showing the ${waiting} task${waiting === 1 ? "" : "s"} ready for Mel’s sign-off.</span><button type="button" class="btn small" data-show-owner="all">Show everything</button></div>`;
+        return isReviewer()
+          ? `<div class="pj-banner"><span><b>${waiting} task${plural} ready for your sign-off.</b> Open one to approve it or send it back with a note.</span><button type="button" class="btn small gold" data-show-owner="review">Show them</button></div>`
+          : `<div class="pj-banner"><span>${waiting} task${plural} with Mel for sign-off.</span><button type="button" class="btn small" data-show-owner="review">Show them</button></div>`;
       }
       function boardMarkup(list) {
         const done = list.filter((q) => q.status === "done").sort(byDoneDate);
@@ -3787,7 +3834,7 @@
         )
           pjUi.project = "all";
         if (
-          !["all", "me", "none"].includes(pjUi.owner) &&
+          !["all", "me", "none", "review"].includes(pjUi.owner) &&
           !projectPeople().some((p) => p.staff_id === pjUi.owner)
         )
           pjUi.owner = "all";
@@ -3815,7 +3862,8 @@
               ? '<p class="empty">No tasks match this filter.</p>'
               : '<p class="empty">No projects yet. Choose “+ New project” to start one, e.g. “Gala Awards Night”.</p>');
         }
-        holder.innerHTML = projectChipsMarkup() + projectToolsMarkup() + body;
+        holder.innerHTML =
+          projectChipsMarkup() + projectToolsMarkup() + signOffBannerMarkup() + body;
         bindProjectView(holder);
       }
       function runRequestAction(scope, work, message) {
@@ -3845,6 +3893,14 @@
             }),
         );
         $("newProject").onclick = () => openProjectDialog();
+        holder.querySelectorAll("[data-show-owner]").forEach(
+          (b) =>
+            (b.onclick = () => {
+              pjUi.owner = b.dataset.showOwner;
+              savePjUi();
+              render();
+            }),
+        );
         $("pjOwner").onchange = (e) => {
           pjUi.owner = e.target.value;
           savePjUi();
@@ -3885,6 +3941,7 @@
             if (!title) return;
             const draftKey = input.dataset.draft;
             delete pjDrafts[draftKey];
+            input.blur();
             runRequestAction(
               quick,
               async () => {
@@ -4014,6 +4071,14 @@
           };
       }
       // ---- Day plan: my project tasks due on the chosen date (overdue ones show on today) ----
+      // Project tasks assigned to me with exactly this due date.
+      function myProjectsDueOn(date) {
+        const cloud = requestCloud();
+        if (!cloud.connected || !cloud.requestsLoaded || !cloud.staffId) return [];
+        return allRequests().filter(
+          (r) => r.assigned_to === cloud.staffId && r.due_date === date,
+        );
+      }
       function myProjectTasksFor(date) {
         const cloud = requestCloud();
         if (!cloud.connected || !cloud.requestsLoaded || !cloud.staffId) return [];
@@ -4025,7 +4090,7 @@
           .filter(
             (r) =>
               r.due_date === date ||
-              (isToday && r.status !== "done" && r.due_date < date),
+              (isToday && requestOverdue(r)),
           )
           .filter(
             (r) =>
@@ -4054,7 +4119,7 @@
         return `<div class="section-label">Your project tasks due · ${open} open</div>${list
           .map((r) => {
             const p = projectById(r.project_id);
-            const overdue = r.due_date < date && r.status !== "done";
+            const overdue = r.due_date < date && requestOverdue(r);
             return `<article class="task pj-day s-${esc(r.status)}" data-pj-day="${esc(r.id)}" style="--pj:${esc(p?.color || "#a7adcb")}">
               <div class="time-col">Due<small>${overdue ? `<span class="pj-late">Overdue · ${esc(shortDate(r.due_date))}</span>` : "This day"}</small></div>
               <div>
@@ -4153,7 +4218,8 @@
               min = all
                 .filter((x) => !closed(x))
                 .reduce((s, x) => s + x.r.duration, 0);
-            return `<article class="week-row"><h3>${esc(dateLabel(date))}</h3><p>${done} completed · ${total} tasks · ${min} minutes of open work</p><p>${esc(
+            const projectDue = myProjectsDueOn(date).filter((r) => !["done", "review"].includes(r.status));
+            return `<article class="week-row"><h3>${esc(dateLabel(date))}</h3><p>${done} completed · ${total} tasks · ${min} minutes of open work</p>${projectDue.length ? `<p class="pj-week"><b>Project tasks due:</b> ${projectDue.map((r) => esc(r.title)).join(" · ")}</p>` : ""}<p>${esc(
               all
                 .filter((x) => x.r.priority === "high" && !closed(x))
                 .map((x) => x.t.name)
@@ -4355,8 +4421,9 @@
         $("days").innerHTML = Array.from({ length: 5 }, (_, i) => {
           const date = shiftDate(start, i),
             all = items(date),
-            done = all.filter(closed).length;
-          return `<button class="day${date === selected ? " on" : ""}" data-date="${date}" aria-pressed="${date === selected}"><span class="dow">${dateLabel(date, { weekday: "short" })}${date === today() ? '<span class="todaytag">TODAY</span>' : ""}</span><span class="date">${esc(dateLabel(date, { day: "numeric", month: "short" }))}</span><span class="count">${done} / ${all.length} resolved</span><div class="bar"><i style="width:${all.length ? (done / all.length) * 100 : 0}%"></i></div></button>`;
+            done = all.filter(closed).length,
+            projectDue = myProjectsDueOn(date).filter((r) => !["done", "review"].includes(r.status)).length;
+          return `<button class="day${date === selected ? " on" : ""}" data-date="${date}" aria-pressed="${date === selected}"><span class="dow">${dateLabel(date, { weekday: "short" })}${date === today() ? '<span class="todaytag">TODAY</span>' : ""}</span><span class="date">${esc(dateLabel(date, { day: "numeric", month: "short" }))}</span><span class="count">${done} / ${all.length} resolved${projectDue ? `<span class="pj-daycount">+ ${projectDue} project task${projectDue === 1 ? "" : "s"}</span>` : ""}</span><div class="bar"><i style="width:${all.length ? (done / all.length) * 100 : 0}%"></i></div></button>`;
         }).join("");
         $("days")
           .querySelectorAll("button")
@@ -4538,7 +4605,13 @@
         document.body.classList.toggle("review-mode", view === "review");
         $("addTask").textContent = "+ Add task";
         const openCount = openRequests().length;
-        $("melCount").textContent = openCount ? ` · ${openCount}` : "";
+        const forMel = openRequests().filter((q) => q.status === "review").length;
+        $("melCount").textContent =
+          isReviewer() && forMel
+            ? ` · ${forMel} to sign off`
+            : openCount
+              ? ` · ${openCount}`
+              : "";
         renderStats();
         renderDays();
         renderList();

@@ -492,7 +492,41 @@
     api.people = people || [];
     api.requestUpdates = updates;
     api.requestsLoaded = true;
-    if (typeof render === "function") render();
+    renderWhenIdle();
+  }
+
+  // A live update shouldn't redraw the board while someone is typing a note
+  // or a new task: wait until they leave the field, then redraw once.
+  let renderPending = false;
+  let waitingForBlur = false;
+  function typingInBoard() {
+    const el = document.activeElement;
+    return Boolean(
+      el &&
+        el.closest?.("#taskList") &&
+        (el.tagName === "TEXTAREA" ||
+          (el.tagName === "INPUT" && el.type !== "checkbox")),
+    );
+  }
+  function renderWhenIdle() {
+    if (typeof render !== "function") return;
+    if (!typingInBoard()) {
+      renderPending = false;
+      render();
+      return;
+    }
+    renderPending = true;
+    if (waitingForBlur) return;
+    waitingForBlur = true;
+    document.addEventListener(
+      "focusout",
+      () =>
+        setTimeout(() => {
+          waitingForBlur = false;
+          if (renderPending) renderWhenIdle();
+        }, 0),
+      { once: true },
+    );
   }
 
   function requireConnection() {
