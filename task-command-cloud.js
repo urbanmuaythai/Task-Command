@@ -128,7 +128,7 @@
       category: task.cat || "adhoc",
       link: safeUrl(task.link || link(task.id) || "") || null,
       start_date: system ? "2020-01-01" : task.date,
-      start_time: task.time,
+      start_time: validTime(hhmm(task.time)) ? hhmm(task.time) : "09:00",
       duration_minutes: task.duration,
       priority: task.priority === "high" ? "high" : "normal",
       recurrence: system ? "custom" : task.recurrence || "none",
@@ -140,6 +140,11 @@
     };
   }
 
+  // Postgres returns time columns as "09:00:00"; the app works in "09:00".
+  function hhmm(value) {
+    return typeof value === "string" ? value.slice(0, 5) : "";
+  }
+
   function occurrenceRow(record) {
     const taskId = taskIds.get(record.id);
     if (!taskId) return null;
@@ -147,7 +152,7 @@
       task_id: taskId,
       occurrence_date: record.date,
       status: statuses.includes(record.status) ? record.status : "todo",
-      planned_time: validTime(record.time) ? record.time : null,
+      planned_time: validTime(hhmm(record.time)) ? hhmm(record.time) : null,
       duration_minutes: Math.max(
         5,
         Math.min(480, Number(record.duration) || 20),
@@ -298,7 +303,7 @@
           name: row.name,
           cat: row.category || "adhoc",
           date: row.start_date,
-          time: row.start_time,
+          time: hhmm(row.start_time) || "09:00",
           duration: row.duration_minutes,
           priority: row.priority,
           note: row.note || "",
@@ -334,7 +339,9 @@
             date: row.occurrence_date,
             id: clientKey,
             status: row.status,
-            time: row.planned_time || undefined,
+            time: validTime(hhmm(row.planned_time))
+              ? hhmm(row.planned_time)
+              : undefined,
             duration: row.duration_minutes,
             priority: row.priority,
             note: row.note || "",

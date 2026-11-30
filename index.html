@@ -2923,7 +2923,8 @@
         return shiftDate(date, -i);
       }
       function minutes(time) {
-        const [h, m] = time.split(":").map(Number);
+        // A missing time sorts as midnight instead of crashing the page.
+        const [h, m] = String(time || "00:00").split(":").map(Number);
         return h * 60 + m;
       }
       function nowTime() {
@@ -3214,7 +3215,16 @@
             gates: [],
             review: cleanReview(null),
           };
+        healTime(db.records[key], date, t);
         return { key, t, r: db.records[key] };
+      }
+      // Saved days that lost their time slot get the task's usual slot back.
+      function healTime(r, date, t) {
+        if (r && !validTime(r.time)) {
+          const fallback = String(slot(date, t) || "").slice(0, 5);
+          r.time = validTime(fallback) ? fallback : "09:00";
+        }
+        return r;
       }
       function items(date, create = false) {
         return definitions(date)
@@ -3224,7 +3234,7 @@
               : {
                   key: date + ":" + t.id,
                   t,
-                  r: db.records[date + ":" + t.id] || {
+                  r: healTime(db.records[date + ":" + t.id], date, t) || {
                     date,
                     id: t.id,
                     status: "todo",
