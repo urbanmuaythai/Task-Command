@@ -218,17 +218,24 @@
     taskIds = new Map((data || []).map((row) => [row.client_key, row.id]));
   }
 
-  async function syncToCloud() {
-    if (!api.connected || syncing) return;
+  async function syncToCloud(retry = true) {
+    if (!api.connected || (syncing && retry)) return;
     const payload = sharedPayload();
     if (payload === lastPayload) return;
     syncing = true;
     setStatus("Syncing…", "syncing");
     try {
       await upsertTasks();
+      // Same row order every time, so two open copies of the app (Ram's and
+      // Mel's, or two tabs) lock rows in the same order and can't deadlock.
       const occurrences = Object.values(db.records)
         .map(occurrenceRow)
-        .filter(Boolean);
+        .filter(Boolean)
+        .sort(
+          (a, b) =>
+            a.task_id.localeCompare(b.task_id) ||
+            a.occurrence_date.localeCompare(b.occurrence_date),
+        );
       for (let i = 0; i < occurrences.length; i += 250) {
         const { error } = await client
           .from("tc_task_occurrences")
@@ -254,6 +261,11 @@
       lastPayload = sharedPayload();
       setStatus("Saved", "connected");
     } catch (error) {
+      // A deadlock (40P01) means another copy was saving at the same moment: try once more.
+      if (retry && error?.code === "40P01") {
+        await new Promise((resolve) => setTimeout(resolve, 800 + Math.random() * 800));
+        return await syncToCloud(false);
+      }
       console.error("Task Command sync failed", error);
       setStatus("Sync needs attention", "error");
       notify(error.message || "Unable to sync Task Command.");
