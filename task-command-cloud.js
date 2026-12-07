@@ -38,6 +38,11 @@
     addProject: async () => {},
     editProject: async () => {},
     deleteProject: async () => {},
+    // Mel Review: Clubworx decisions (tc_requests rows with kind = 'decision')
+    decisionsReady: false,
+    addDecision: async () => {},
+    editDecision: async () => {},
+    updateDecision: async () => {},
   };
   window.TaskCommandCloud = api;
 
@@ -476,14 +481,24 @@
 
   async function loadRequests() {
     if (!api.connected) return;
-    const { data: requests, error } = await client
-      .from("tc_requests")
-      .select(
-        "id,title,details,link,priority,due_date,status,created_by,created_by_name,last_update,last_update_by_name,last_update_at,completed_at,created_at,updated_at,project_id,assigned_to,assigned_to_name",
-      )
-      .eq("workspace_id", config.workspaceId)
-      .order("updated_at", { ascending: false })
-      .limit(500);
+    const baseColumns =
+      "id,title,details,link,priority,due_date,status,created_by,created_by_name,last_update,last_update_by_name,last_update_at,completed_at,created_at,updated_at,project_id,assigned_to,assigned_to_name";
+    const fetchRequests = (columns) =>
+      client
+        .from("tc_requests")
+        .select(columns)
+        .eq("workspace_id", config.workspaceId)
+        .order("updated_at", { ascending: false })
+        .limit(500);
+    let { data: requests, error } = await fetchRequests(
+      `${baseColumns},kind,decision`,
+    );
+    // Before the Mel decisions migration is applied the columns don't exist (42703):
+    // keep Projects working and leave Mel Review empty.
+    api.decisionsReady = !error;
+    if (error && error.code === "42703") {
+      ({ data: requests, error } = await fetchRequests(baseColumns));
+    }
     if (error) throw error;
     const [{ data: projects, error: projectError }, { data: people, error: peopleError }] =
       await Promise.all([
@@ -722,6 +737,91 @@
     requireConnection();
     const { error } = await client.from("tc_projects").delete().eq("id", id);
     if (error) throw error;
+    await loadRequests();
+  };
+
+  // ---- Mel Review: decisions from the Clubworx Analysis ----------------------
+  function requireDecisions() {
+    requireConnection();
+    if (!api.decisionsReady)
+      throw Error("Mel Review needs a quick database update first. Ask Ram/Claude to apply it.");
+  }
+  function decisionRow(fields) {
+    const options = (fields.options || [])
+      .map((o) => String(o || "").trim().slice(0, 200))
+      .filter(Boolean)
+      .slice(0, 4);
+    const recommended = Number.isInteger(fields.recommended) &&
+      fields.recommended >= 0 && fields.recommended < options.length
+      ? fields.recommended
+      : null;
+    return {
+      title: String(fields.title || "").trim().slice(0, 160),
+      details: String(fields.found || "").slice(0, 4000),
+      link: fields.link || null,
+      priority: fields.priority === "high" ? "high" : "normal",
+      due_date: fields.dueDate || null,
+      decision: {
+        topic: String(fields.topic || "Other").slice(0, 60),
+        member: String(fields.member || "").trim().slice(0, 120),
+        options,
+        recommended,
+      },
+    };
+  }
+
+  api.addDecision = async (fields) => {
+    requireDecisions();
+    const row = decisionRow(fields);
+    const { data, error } = await client
+      .from("tc_requests")
+      .insert({
+        workspace_id: config.workspaceId,
+        ...row,
+        kind: "decision",
+        status: "review",
+        created_by: api.userId,
+        created_by_name: api.displayName,
+        ...ownerFields(api.staffId),
+      })
+      .select("id")
+      .single();
+    if (error) throw error;
+    await logUpdate(data.id, "review", "Sent to Mel for a decision.");
+    await loadRequests();
+  };
+
+  api.editDecision = async (id, fields) => {
+    requireDecisions();
+    const current = api.requests.find((q) => q.id === id);
+    const row = decisionRow(fields);
+    // Keep Mel's answer (if any) when Ram fixes a typo.
+    row.decision = { ...(current?.decision || {}), ...row.decision };
+    const { error } = await client.from("tc_requests").update(row).eq("id", id);
+    if (error) throw error;
+    await logUpdate(id, null, "Decision details edited.");
+    await loadRequests();
+  };
+
+  // Every step of a decision: Mel answers, asks a question, Ram replies or actions it.
+  api.updateDecision = async (id, status, note, decisionPatch = null) => {
+    requireDecisions();
+    const current = api.requests.find((q) => q.id === id);
+    const now = new Date().toISOString();
+    const patch = {
+      status,
+      completed_at: status === "done" ? now : null,
+    };
+    if (decisionPatch)
+      patch.decision = { ...(current?.decision || {}), ...decisionPatch };
+    if (note) {
+      patch.last_update = String(note).slice(0, 2000);
+      patch.last_update_by_name = api.displayName;
+      patch.last_update_at = now;
+    }
+    const { error } = await client.from("tc_requests").update(patch).eq("id", id);
+    if (error) throw error;
+    await logUpdate(id, status, note);
     await loadRequests();
   };
 

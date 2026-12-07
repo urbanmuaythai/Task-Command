@@ -726,6 +726,335 @@
         width: 100%;
         min-height: 72px;
       }
+      /* ---- Mel Review: Clubworx decisions ---- */
+      .tab-count.hot {
+        color: var(--gold);
+        font-weight: 700;
+      }
+      .mel-steps {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+        margin: 0 0 16px;
+        padding: 0;
+        list-style: none;
+        counter-reset: step;
+      }
+      .mel-steps li {
+        counter-increment: step;
+        position: relative;
+        padding: 10px 12px 10px 40px;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        background: rgba(255, 255, 255, 0.03);
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .mel-steps li::before {
+        content: counter(step);
+        position: absolute;
+        left: 12px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        background: var(--gold);
+        color: #1a1405;
+        font: 700 11px/20px Inter;
+        text-align: center;
+      }
+      .mel-steps b {
+        color: var(--text);
+      }
+      .mel-banner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+        padding: 12px 16px;
+        margin-bottom: 14px;
+        border: 1px solid rgba(245, 185, 33, 0.55);
+        background: rgba(245, 185, 33, 0.1);
+        border-radius: 12px;
+      }
+      .mel-banner b {
+        display: block;
+        font-size: 14px;
+      }
+      .mel-banner span {
+        font-size: 11px;
+        color: var(--muted);
+      }
+      .cw-mel {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+        margin-top: 10px;
+        padding-top: 10px;
+        border-top: 1px dashed var(--line);
+      }
+      .cw-mel .req-hint {
+        font-size: 11px;
+      }
+      .dec-section {
+        margin-bottom: 18px;
+      }
+      .dec-heading {
+        font: 22px "Bebas Neue";
+        letter-spacing: 0.4px;
+        margin-bottom: 10px;
+      }
+      .dec-heading small {
+        font: 600 11px Inter;
+        color: var(--muted);
+        letter-spacing: 0;
+        margin-left: 8px;
+      }
+      .dec-section.hot .dec-heading {
+        color: var(--gold);
+      }
+      .dec-card {
+        display: grid;
+        gap: 10px;
+        padding: 16px 18px;
+        margin-bottom: 12px;
+        border: 1px solid var(--line);
+        border-left: 4px solid #565b7d;
+        border-radius: 12px;
+        background: var(--panel);
+        max-width: 860px;
+      }
+      .dec-card.s-review {
+        border-left-color: var(--gold);
+      }
+      .dec-card.s-waiting {
+        border-left-color: #7dd3fc;
+      }
+      .dec-card.s-doing {
+        border-left-color: #d9822b;
+      }
+      .dec-card.s-done {
+        border-left-color: #0f9f63;
+        opacity: 0.85;
+      }
+      .dec-card h3 {
+        font-size: 17px;
+        line-height: 1.3;
+      }
+      .dec-card .badges {
+        align-items: center;
+      }
+      .badge.dec-topic {
+        color: #fde68a;
+        border-color: rgba(253, 230, 138, 0.4);
+      }
+      .dec-when {
+        font-size: 10px;
+        color: var(--muted);
+      }
+      .dec-member {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        font-size: 13px;
+      }
+      .dec-member a {
+        color: var(--gold);
+      }
+      .dec-label {
+        display: block;
+        font: 700 10px Inter;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin-bottom: 6px;
+      }
+      .dec-label.gold {
+        color: var(--gold);
+      }
+      .dec-found,
+      .dec-asked,
+      .dec-reply {
+        padding: 10px 12px;
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.04);
+        font-size: 13px;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+      }
+      .dec-asked,
+      .dec-reply {
+        border: 1px solid rgba(125, 211, 252, 0.35);
+      }
+      .dec-step {
+        display: grid;
+        gap: 8px;
+      }
+      .dec-option {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        width: 100%;
+        min-height: 48px;
+        padding: 10px 14px;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        background: var(--panel2);
+        color: var(--text);
+        font: 600 14px Inter;
+        text-align: left;
+        cursor: pointer;
+        transition: border-color 0.15s, background 0.15s;
+      }
+      .dec-option:hover,
+      .dec-option:focus-visible {
+        border-color: var(--gold);
+        background: rgba(245, 185, 33, 0.12);
+      }
+      .dec-option.rec {
+        border-color: rgba(245, 185, 33, 0.6);
+      }
+      .dec-letter {
+        flex: none;
+        width: 26px;
+        height: 26px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.08);
+        font: 700 12px/26px Inter;
+        text-align: center;
+      }
+      .dec-option.rec .dec-letter {
+        background: var(--gold);
+        color: #1a1405;
+      }
+      .dec-text {
+        flex: 1;
+      }
+      .dec-rec {
+        flex: none;
+        font: 700 10px Inter;
+        color: var(--gold);
+        text-transform: uppercase;
+        letter-spacing: 0.6px;
+      }
+      .dec-note {
+        display: grid;
+        gap: 5px;
+        font-size: 11px;
+        color: var(--muted);
+      }
+      .dec-note textarea {
+        width: 100%;
+        min-height: 60px;
+      }
+      .dec-alt .btn {
+        font-size: 11px;
+      }
+      .dec-list {
+        margin: 0 0 0 20px;
+        font-size: 13px;
+        display: grid;
+        gap: 4px;
+      }
+      .dec-answer {
+        padding: 12px 14px;
+        border-radius: 10px;
+        border: 1px solid rgba(15, 159, 99, 0.55);
+        background: rgba(15, 159, 99, 0.12);
+      }
+      .dec-answer p {
+        font-size: 16px;
+        font-weight: 700;
+        color: #bbf7d0;
+      }
+      .dec-answer small {
+        display: block;
+        margin-top: 6px;
+        font-size: 12px;
+        white-space: pre-wrap;
+      }
+      .dec-next {
+        font-size: 13px;
+        padding: 10px 12px;
+        border-radius: 8px;
+        background: rgba(245, 185, 33, 0.12);
+        border: 1px solid rgba(245, 185, 33, 0.4);
+      }
+      .dec-next.wait {
+        background: transparent;
+        border-style: dashed;
+        border-color: var(--line);
+        color: var(--muted);
+      }
+      .dec-history summary,
+      .dec-done > summary {
+        cursor: pointer;
+        font-size: 11px;
+        color: var(--muted);
+      }
+      .dec-done > summary {
+        font: 20px "Bebas Neue";
+        letter-spacing: 0.4px;
+        margin: 6px 0 10px;
+      }
+      .dec-empty {
+        padding: 22px;
+        border: 1px dashed var(--line);
+        border-radius: 12px;
+        color: var(--muted);
+        margin-bottom: 16px;
+      }
+      .dec-empty b {
+        color: var(--text);
+      }
+      .dialog-hint {
+        margin: -6px 0 12px;
+      }
+      .dec-options-field {
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 10px 12px 12px;
+        display: grid;
+        gap: 8px;
+      }
+      .dec-options-field legend {
+        font-size: 11px;
+        padding: 0 4px;
+      }
+      .dec-options-field legend small {
+        color: var(--muted);
+      }
+      .dec-opt-row {
+        display: grid;
+        grid-template-columns: 18px 1fr auto;
+        gap: 8px;
+        align-items: center;
+      }
+      .dec-opt-row > span {
+        font-weight: 700;
+        color: var(--gold);
+      }
+      dialog label.dec-pick {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        white-space: nowrap;
+        color: var(--muted);
+      }
+      .dec-options-field > .btn {
+        justify-self: start;
+      }
+      @media (max-width: 700px) {
+        .mel-steps {
+          grid-template-columns: 1fr;
+        }
+        .dec-card {
+          padding: 14px;
+        }
+      }
       /* ---- Mel Review: request board (not tied to weekdays) ---- */
       body.review-mode .layout {
         grid-template-columns: 1fr;
@@ -1632,6 +1961,8 @@
           ><button class="btn" data-view="week">Week overview</button
           ><button class="btn" data-view="review">
             Projects<span id="melCount"></span></button
+          ><button class="btn" data-view="mel">
+            Mel Review<span id="decisionCount" class="tab-count"></span></button
           ><button class="btn" data-view="catalog">Task library</button>
         </div>
         <div class="group">
@@ -1781,6 +2112,81 @@
             Add task
           </button>
           <button class="btn" type="button" data-close="requestDialog">
+            Cancel
+          </button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="decisionDialog">
+      <h2 id="decisionDialogTitle">Ask Mel to decide</h2>
+      <p class="dialog-hint">
+        Write it so Mel can answer in one tap: what you found, the question,
+        and 2–3 options. Tick the one you’d pick.
+      </p>
+      <form id="decisionForm">
+        <input type="hidden" name="id" />
+        <div class="form-row">
+          <label>Topic<select name="topic" id="decisionTopic"></select></label
+          ><label
+            >Member (optional)<input
+              name="member"
+              maxlength="120"
+              placeholder="e.g. Jane Smith"
+          /></label>
+        </div>
+        <label
+          >Clubworx link (optional)<input
+            name="link"
+            type="url"
+            placeholder="https://app.clubworx.com/gyms/2519/members/…"
+        /></label>
+        <label
+          >What does Mel need to decide?<input
+            name="title"
+            maxlength="160"
+            required
+            placeholder="e.g. Waive Jane’s failed-payment fee?"
+        /></label>
+        <label
+          >What you found<textarea
+            name="found"
+            maxlength="4000"
+            rows="3"
+            placeholder="The facts from Clubworx: dates, amounts, what the member said."
+          ></textarea>
+        </label>
+        <fieldset class="dec-options-field">
+          <legend>
+            Options for Mel <small>(at least 2 · tick the one you’d pick)</small>
+          </legend>
+          <div class="dec-opt-row">
+            <span>A</span><input name="option0" maxlength="200" placeholder="e.g. Yes, waive the fee" /><label class="dec-pick"><input type="radio" name="recommended" value="0" />My pick</label>
+          </div>
+          <div class="dec-opt-row">
+            <span>B</span><input name="option1" maxlength="200" placeholder="e.g. No, charge the fee" /><label class="dec-pick"><input type="radio" name="recommended" value="1" />My pick</label>
+          </div>
+          <div class="dec-opt-row">
+            <span>C</span><input name="option2" maxlength="200" placeholder="Optional third option" /><label class="dec-pick"><input type="radio" name="recommended" value="2" />My pick</label>
+          </div>
+          <button type="button" class="btn small" id="decisionYesNo">
+            Fill in Yes / No
+          </button>
+        </fieldset>
+        <div class="form-row">
+          <label>Decide by (optional)<input name="dueDate" type="date" /></label
+          ><label
+            >Priority<select name="priority">
+              <option value="normal">Normal</option>
+              <option value="high">Urgent</option>
+            </select></label
+          >
+        </div>
+        <p class="auth-status" id="decisionStatus" role="status"></p>
+        <div class="group">
+          <button class="btn gold" type="submit" id="decisionSubmit">
+            Send to Mel
+          </button>
+          <button class="btn" type="button" data-close="decisionDialog">
             Cancel
           </button>
         </div>
@@ -3414,6 +3820,7 @@
             <p>${esc(t.note)}</p>
             ${r.note ? `<p><strong>${["start-day", "end-day", "next-week-plan"].includes(t.id) ? "Your plan" : "Next action"}:</strong> ${esc(r.note)}</p>` : ""}
             <div class="task-links">${linkMarkup(t.id, "Open task")}${["red-flag-sms", "orange-flag-sms"].includes(t.id) ? '<a href="https://urbanmuaythai.github.io/Message-Templates/" target="_blank" rel="noopener">Approved templates ↗</a>' : ""}${t.link ? `<a href="${esc(safeUrl(t.link))}" target="_blank" rel="noopener">Task link ↗</a>` : ""}</div>
+            ${t.id === "clubworx" ? clubworxDecisionMarkup() : ""}
             <details${focused === key ? " open" : ""}><summary>Notes, time &amp; checks</summary><div class="editor">
               ${showGates ? `<div class="gates"><div class="gate-title">Confirm before marking complete</div>${t.gates.map((g, i) => `<label><input type="checkbox" data-gate="${i}"${r.gates?.[i] ? " checked" : ""}>${esc(g)}</label>`).join("")}</div>` : ""}
               ${t.subs ? `<div class="task-links">${t.subs.map((s, i) => linkMarkup(t.id + "#" + i, s) || `<span>${esc(s)}</span>`).join(" · ")}</div>` : ""}
@@ -3525,8 +3932,9 @@
       function requestCloud() {
         return window.TaskCommandCloud || {};
       }
+      // Projects tasks only: Mel Review decisions live in the same table (kind = 'decision').
       function allRequests() {
-        return requestCloud().requests || [];
+        return (requestCloud().requests || []).filter((q) => q.kind !== "decision");
       }
       function requestHistory(id) {
         return requestCloud().requestUpdates?.get(id) || [];
@@ -4080,6 +4488,412 @@
             run(() => cloud.deleteRequest(q.id), "Task deleted.");
           };
       }
+      // ---- Mel Review: decisions from the daily Clubworx Analysis ----
+      // A decision is a tc_requests row with kind 'decision'. Status flow:
+      // review (waiting for Mel) → doing (Mel answered, Ram actions it) → done.
+      // waiting = Mel asked Ram a question; Ram replies and it goes back to review.
+      const decisionTopics = [
+        "Failed payment / billing",
+        "Cancellation request",
+        "Suspension / hold",
+        "Membership change / price",
+        "Refund or credit",
+        "Waiver / member record",
+        "Other",
+      ];
+      const melDrafts = {};
+      const melOpenDone = { open: false };
+      function allDecisions() {
+        return (requestCloud().requests || []).filter((q) => q.kind === "decision");
+      }
+      function decisionCounts() {
+        const list = allDecisions();
+        return {
+          forMel: list.filter((q) => q.status === "review").length,
+          toAction: list.filter((q) => q.status === "doing").length,
+          questions: list.filter((q) => q.status === "waiting").length,
+        };
+      }
+      function decisionOf(q) {
+        const d = q.decision || {};
+        return {
+          topic: d.topic || "Other",
+          member: d.member || "",
+          options: Array.isArray(d.options) ? d.options : [],
+          recommended: Number.isInteger(d.recommended) ? d.recommended : null,
+          choice: Number.isInteger(d.choice) ? d.choice : null,
+          choiceText: d.choice_text || "",
+          decidedBy: d.decided_by_name || "",
+          decidedAt: d.decided_at || "",
+        };
+      }
+      function chosenAnswer(q) {
+        const d = decisionOf(q);
+        if (d.choice === null) return "";
+        return d.choice >= 0 ? d.options[d.choice] || "" : d.choiceText;
+      }
+      // Mel's own words with her answer (the note she typed), if any.
+      function melNote(q) {
+        const history = requestHistory(q.id);
+        for (let i = history.length - 1; i >= 0; i--) {
+          const u = history[i];
+          if (u.status === "doing" && u.note) {
+            const m = u.note.match(/\n\nNote: ([\s\S]*)$/);
+            return m ? m[1] : "";
+          }
+        }
+        return "";
+      }
+      function lastQuestion(q) {
+        const history = requestHistory(q.id);
+        for (let i = history.length - 1; i >= 0; i--)
+          if (history[i].status === "waiting" && history[i].note)
+            return history[i].note.replace(/^Question for Ram: /, "");
+        return "";
+      }
+      function lastReply(q) {
+        const history = requestHistory(q.id);
+        for (let i = history.length - 1; i >= 0; i--) {
+          const u = history[i];
+          if (u.status === "waiting") return "";
+          if (u.status === "review" && u.note?.startsWith("Reply: "))
+            return u.note.slice(7);
+        }
+        return "";
+      }
+      function decisionBannerMarkup() {
+        if (!requestCloud().connected || !requestCloud().decisionsReady) return "";
+        const c = decisionCounts();
+        if (isReviewer()) {
+          if (!c.forMel) return "";
+          return `<div class="mel-banner"><div><b>${c.forMel} Clubworx decision${c.forMel === 1 ? "" : "s"} need${c.forMel === 1 ? "s" : ""} your answer.</b><span>Each one takes a tap. Ram does the rest.</span></div><button type="button" class="btn gold" data-open-mel>Open Mel Review</button></div>`;
+        }
+        const mine = c.toAction + c.questions;
+        if (!mine) return "";
+        const parts = [
+          c.toAction ? `Mel answered ${c.toAction} — action ${c.toAction === 1 ? "it" : "them"} in Clubworx` : "",
+          c.questions ? `Mel asked ${c.questions} question${c.questions === 1 ? "" : "s"}` : "",
+        ].filter(Boolean);
+        return `<div class="mel-banner ram"><div><b>${esc(parts.join(" · "))}.</b><span>Open Mel Review to see exactly what to do.</span></div><button type="button" class="btn gold" data-open-mel>Open Mel Review</button></div>`;
+      }
+      // Shown inside the Clubworx Analysis card on the Day plan.
+      function clubworxDecisionMarkup() {
+        const cloud = requestCloud();
+        if (!cloud.connected || !cloud.decisionsReady) return "";
+        const c = decisionCounts();
+        const status = [
+          c.forMel ? `${c.forMel} waiting for Mel` : "",
+          c.questions ? `${c.questions} question${c.questions === 1 ? "" : "s"} from Mel` : "",
+          c.toAction ? `${c.toAction} to action` : "",
+        ]
+          .filter(Boolean)
+          .join(" · ");
+        if (isReviewer())
+          return `<div class="cw-mel"><button type="button" class="btn small${c.forMel ? " gold" : ""}" data-open-mel>Mel Review${c.forMel ? ` · ${c.forMel} to decide` : ""}</button></div>`;
+        return `<div class="cw-mel"><button type="button" class="btn small gold" data-new-decision>Needs Mel’s decision</button><button type="button" class="btn small" data-open-mel>Mel Review${status ? ` · ${esc(status)}` : ""}</button><span class="req-hint">Found something only Mel can decide? Send it with your options.</span></div>`;
+      }
+      function bindDecisionShortcuts(holder) {
+        holder.querySelectorAll("[data-open-mel]").forEach(
+          (b) =>
+            (b.onclick = () => {
+              view = "mel";
+              render();
+              window.scrollTo({ top: 0, behavior: "smooth" });
+            }),
+        );
+        holder.querySelectorAll("[data-new-decision]").forEach(
+          (b) => (b.onclick = () => openDecisionDialog()),
+        );
+      }
+      function decisionMeta(q) {
+        const d = decisionOf(q);
+        const late = q.due_date && q.status === "review" && q.due_date < today();
+        return `<div class="badges"><span class="badge dec-topic">${esc(d.topic)}</span>${q.priority === "high" ? '<span class="badge high">Urgent</span>' : ""}${q.due_date && q.status !== "done" ? `<span class="badge${late ? " overdue" : ""}">${late ? "Was due " : "Decide by "}${esc(shortDate(q.due_date))}</span>` : ""}<span class="dec-when">Asked by ${esc(q.created_by_name)} · ${esc(whenLabel(q.created_at))}</span></div>`;
+      }
+      function memberLine(q) {
+        const d = decisionOf(q);
+        const url = q.link && safeUrl(q.link);
+        if (!d.member && !url) return "";
+        return `<p class="dec-member">${d.member ? `<b>Member:</b> ${esc(d.member)}` : ""}${url ? `<a href="${esc(url)}" target="_blank" rel="noopener">Open in Clubworx ↗</a>` : ""}</p>`;
+      }
+      function foundMarkup(q) {
+        return q.details
+          ? `<div class="dec-found"><span class="dec-label">What Ram found</span><p>${esc(q.details)}</p></div>`
+          : "";
+      }
+      function historyMarkup(q) {
+        const history = requestHistory(q.id);
+        if (!history.length) return "";
+        return `<details class="dec-history"><summary>History (${history.length})</summary><ul class="req-history">${history
+          .slice()
+          .reverse()
+          .map(
+            (u) =>
+              `<li><b>${esc(u.author_name)}</b> · ${esc(whenLabel(u.created_at))}${u.note ? `<br>${esc(u.note)}` : ""}</li>`,
+          )
+          .join("")}</ul></details>`;
+      }
+      function decisionCardMarkup(q) {
+        const d = decisionOf(q);
+        const reviewer = isReviewer();
+        const draft = esc(melDrafts[q.id] || "");
+        const answer = chosenAnswer(q);
+        const note = melNote(q);
+        const reply = lastReply(q);
+        let body = "";
+        if (q.status === "review") {
+          if (reviewer) {
+            const options = d.options
+              .map(
+                (o, i) =>
+                  `<button type="button" class="dec-option${d.recommended === i ? " rec" : ""}" data-choose="${i}"><span class="dec-letter">${"ABCD"[i]}</span><span class="dec-text">${esc(o)}</span>${d.recommended === i ? '<span class="dec-rec">Ram recommends</span>' : ""}</button>`,
+              )
+              .join("");
+            body = `${reply ? `<div class="dec-reply"><span class="dec-label">Ram’s answer to your question</span><p>${esc(reply)}</p></div>` : ""}
+              <div class="dec-step"><span class="dec-label gold">Your answer — tap one</span>${options || '<p class="req-hint">No options were given. Write your answer below.</p>'}</div>
+              <label class="dec-note">Note for Ram (optional) — or write your own answer or a question<textarea maxlength="1500" data-dec-note data-mel-draft="${esc(q.id)}" placeholder="e.g. Yes, but only this once.">${draft}</textarea></label>
+              <div class="group dec-alt"><button type="button" class="btn small" data-own-answer>Send my own answer</button><button type="button" class="btn small" data-ask-ram>Ask Ram a question first</button></div>`;
+          } else {
+            body = `<div class="dec-step"><span class="dec-label">Options you gave Mel</span><ol class="dec-list">${d.options
+              .map((o, i) => `<li>${esc(o)}${d.recommended === i ? ' <span class="dec-rec">your pick</span>' : ""}</li>`)
+              .join("")}</ol></div>
+              <p class="dec-next wait">Waiting for Mel. Nothing to do until she answers.</p>
+              <div class="group"><button type="button" class="btn small" data-edit-decision>Edit</button><button type="button" class="btn small danger" data-delete-decision>Withdraw</button></div>`;
+          }
+        } else if (q.status === "waiting") {
+          const question = lastQuestion(q);
+          body = reviewer
+            ? `<div class="dec-asked"><span class="dec-label">You asked Ram</span><p>${esc(question)}</p></div><p class="dec-next wait">Waiting for Ram’s reply. It comes back here for your answer.</p>`
+            : `<div class="dec-asked"><span class="dec-label gold">Mel asked you</span><p>${esc(question)}</p></div>
+              <label class="dec-note">Your reply<textarea maxlength="1500" data-dec-note data-mel-draft="${esc(q.id)}" placeholder="Answer Mel’s question…">${draft}</textarea></label>
+              <div class="group"><button type="button" class="btn small gold" data-reply>Reply &amp; send back to Mel</button><button type="button" class="btn small" data-edit-decision>Edit details</button></div>`;
+        } else if (q.status === "doing") {
+          body = `<div class="dec-answer"><span class="dec-label">${reviewer ? "You decided" : "Mel decided"}</span><p>${esc(answer)}</p>${note ? `<small><b>Mel’s note:</b> ${esc(note)}</small>` : ""}</div>`;
+          body += reviewer
+            ? `<p class="dec-next wait">Ram is actioning this in Clubworx.</p><div class="group"><button type="button" class="btn small" data-change-answer>Change my answer</button></div>`
+            : `<p class="dec-next"><b>Next step:</b> do this in Clubworx, then mark it done.</p>
+              <label class="dec-note">What you did (optional)<textarea maxlength="1500" data-dec-note data-mel-draft="${esc(q.id)}" placeholder="e.g. Fee waived, note added to Jane’s profile.">${draft}</textarea></label>
+              <div class="group"><button type="button" class="btn small gold" data-actioned>Done — actioned in Clubworx</button></div>`;
+        } else {
+          body = `<div class="dec-answer done"><span class="dec-label">Mel decided</span><p>${esc(answer)}</p>${note ? `<small><b>Mel’s note:</b> ${esc(note)}</small>` : ""}</div>${q.last_update && q.last_update_by_name !== d.decidedBy ? `<p class="req-hint"><b>${esc(q.last_update_by_name)}:</b> ${esc(q.last_update)}</p>` : ""}`;
+        }
+        return `<article class="dec-card s-${esc(q.status)}" data-dec="${esc(q.id)}">
+          ${decisionMeta(q)}
+          <h3>${esc(q.title)}</h3>
+          ${memberLine(q)}
+          ${foundMarkup(q)}
+          ${body}
+          ${historyMarkup(q)}
+        </article>`;
+      }
+      function decisionSection(title, hint, list, tone = "") {
+        if (!list.length) return "";
+        return `<section class="dec-section ${tone}"><h3 class="dec-heading">${esc(title)} · ${list.length}<small>${esc(hint)}</small></h3>${list.map(decisionCardMarkup).join("")}</section>`;
+      }
+      function decisionSort(a, b) {
+        return (
+          (b.priority === "high") - (a.priority === "high") ||
+          (a.due_date || "9999").localeCompare(b.due_date || "9999") ||
+          a.created_at.localeCompare(b.created_at)
+        );
+      }
+      function renderDecisions(holder) {
+        const cloud = requestCloud();
+        if (!cloud.connected) {
+          holder.innerHTML = '<p class="empty">Sign in to see Mel Review.</p>';
+          return;
+        }
+        if (!cloud.requestsLoaded) {
+          holder.innerHTML = '<p class="empty">Loading Mel Review…</p>';
+          return;
+        }
+        if (!cloud.decisionsReady) {
+          holder.innerHTML =
+            '<p class="empty">Mel Review is almost ready: it needs a one-off database update before decisions can be saved.</p>';
+          return;
+        }
+        const search = $("search").value.toLowerCase().trim();
+        const list = allDecisions().filter(
+          (q) =>
+            !search ||
+            [q.title, q.details, decisionOf(q).member, decisionOf(q).topic, q.last_update]
+              .join(" ")
+              .toLowerCase()
+              .includes(search),
+        );
+        const by = (s) => list.filter((q) => q.status === s).sort(decisionSort);
+        const done = list
+          .filter((q) => q.status === "done")
+          .sort((a, b) => (b.completed_at || b.updated_at).localeCompare(a.completed_at || a.updated_at));
+        const reviewer = isReviewer();
+        const steps = reviewer
+          ? `<ol class="mel-steps"><li><b>Read</b> what Ram found in Clubworx.</li><li><b>Tap</b> the answer you want. Ram’s pick is marked.</li><li><b>Done.</b> Ram actions it and it moves to Done.</li></ol>`
+          : `<ol class="mel-steps"><li><b>Send</b> anything only Mel can decide, with 2–3 clear options.</li><li><b>Mel taps</b> her answer, or asks you a question.</li><li><b>You action it</b> in Clubworx and mark it done.</li></ol>`;
+        const sections = reviewer
+          ? [
+              decisionSection("Needs your decision", "Tap an answer", by("review"), "hot"),
+              decisionSection("You asked Ram", "Waiting for Ram’s reply", by("waiting")),
+              decisionSection("Ram is actioning", "You can still change your answer", by("doing")),
+            ]
+          : [
+              decisionSection("Mel answered — do these next", "Action in Clubworx, then mark done", by("doing"), "hot"),
+              decisionSection("Mel asked you a question", "Reply and it goes back to her", by("waiting"), "hot"),
+              decisionSection("Waiting for Mel", "Nothing to do yet", by("review")),
+            ];
+        const open = sections.join("");
+        const empty = reviewer
+          ? '<div class="dec-empty"><b>All clear.</b> Nothing needs your decision right now.</div>'
+          : '<div class="dec-empty"><b>Nothing open.</b> When the Clubworx Analysis turns up something only Mel can decide, choose “+ Ask Mel to decide”.</div>';
+        const doneMarkup = done.length
+          ? `<details class="dec-done"${melOpenDone.open ? " open" : ""}><summary>Done · ${done.length}</summary>${done
+              .slice(0, 30)
+              .map(decisionCardMarkup)
+              .join("")}</details>`
+          : "";
+        holder.innerHTML = steps + (open || empty) + doneMarkup;
+        bindDecisions(holder);
+      }
+      function bindDecisions(holder) {
+        const cloud = requestCloud();
+        holder.oninput = (e) => {
+          const id = e.target.dataset?.melDraft;
+          if (id) melDrafts[id] = e.target.value;
+        };
+        const doneBox = holder.querySelector(".dec-done");
+        if (doneBox) doneBox.ontoggle = () => (melOpenDone.open = doneBox.open);
+        holder.querySelectorAll("[data-dec]").forEach((card) => {
+          const q = allDecisions().find((x) => x.id === card.dataset.dec);
+          if (!q) return;
+          const d = decisionOf(q);
+          const noteValue = () =>
+            card.querySelector("[data-dec-note]")?.value.trim() || "";
+          const run = (work, message) =>
+            runRequestAction(card, async () => {
+              await work();
+              delete melDrafts[q.id];
+            }, message);
+          const decide = (choice, text) => {
+            const note = noteValue();
+            const answer = choice >= 0 ? d.options[choice] : text;
+            run(
+              () =>
+                cloud.updateDecision(
+                  q.id,
+                  "doing",
+                  `Mel decided: ${answer}${choice >= 0 && note ? `\n\nNote: ${note}` : ""}`,
+                  {
+                    choice,
+                    choice_text: choice >= 0 ? "" : text,
+                    decided_by_name: cloud.displayName,
+                    decided_at: new Date().toISOString(),
+                  },
+                ),
+              "Answer sent to Ram.",
+            );
+          };
+          card.querySelectorAll("[data-choose]").forEach(
+            (b) => (b.onclick = () => decide(Number(b.dataset.choose), "")),
+          );
+          const own = card.querySelector("[data-own-answer]");
+          if (own)
+            own.onclick = () => {
+              const text = noteValue();
+              if (!text) {
+                notify("Write your answer in the box first.");
+                card.querySelector("[data-dec-note]")?.focus();
+                return;
+              }
+              decide(-1, text);
+            };
+          const ask = card.querySelector("[data-ask-ram]");
+          if (ask)
+            ask.onclick = () => {
+              const text = noteValue();
+              if (!text) {
+                notify("Write your question for Ram in the box first.");
+                card.querySelector("[data-dec-note]")?.focus();
+                return;
+              }
+              run(
+                () => cloud.updateDecision(q.id, "waiting", `Question for Ram: ${text}`),
+                "Question sent to Ram.",
+              );
+            };
+          const reply = card.querySelector("[data-reply]");
+          if (reply)
+            reply.onclick = () => {
+              const text = noteValue();
+              if (!text) {
+                notify("Write your reply to Mel first.");
+                return;
+              }
+              run(
+                () => cloud.updateDecision(q.id, "review", `Reply: ${text}`),
+                "Reply sent. It’s back with Mel.",
+              );
+            };
+          const change = card.querySelector("[data-change-answer]");
+          if (change)
+            change.onclick = () =>
+              run(
+                () =>
+                  cloud.updateDecision(q.id, "review", "Mel is changing her answer.", {
+                    choice: null,
+                    choice_text: "",
+                    decided_by_name: "",
+                    decided_at: "",
+                  }),
+                "Pick your new answer.",
+              );
+          const actioned = card.querySelector("[data-actioned]");
+          if (actioned)
+            actioned.onclick = () =>
+              run(
+                () =>
+                  cloud.updateDecision(
+                    q.id,
+                    "done",
+                    noteValue() || "Actioned in Clubworx.",
+                  ),
+                "Marked done.",
+              );
+          const edit = card.querySelector("[data-edit-decision]");
+          if (edit) edit.onclick = () => openDecisionDialog(q);
+          const remove = card.querySelector("[data-delete-decision]");
+          if (remove)
+            remove.onclick = () => {
+              if (!confirm(`Withdraw “${q.title}”? Mel won’t see it any more.`)) return;
+              run(() => cloud.deleteRequest(q.id), "Withdrawn.");
+            };
+        });
+      }
+      function openDecisionDialog(q = null) {
+        const form = $("decisionForm");
+        form.reset();
+        const d = q ? decisionOf(q) : null;
+        form.elements.id.value = q?.id || "";
+        $("decisionTopic").innerHTML = decisionTopics
+          .map((t) => `<option${d?.topic === t ? " selected" : ""}>${esc(t)}</option>`)
+          .join("");
+        form.elements.member.value = d?.member || "";
+        form.elements.link.value = q?.link || "";
+        form.elements.title.value = q?.title || "";
+        form.elements.found.value = q?.details || "";
+        for (let i = 0; i < 3; i++)
+          form.elements["option" + i].value = d?.options[i] || "";
+        const rec = d?.recommended;
+        form.querySelectorAll('input[name="recommended"]').forEach(
+          (r) => (r.checked = Number.isInteger(rec) && Number(r.value) === rec),
+        );
+        form.elements.dueDate.value = q?.due_date || "";
+        form.elements.priority.value = q?.priority || "normal";
+        $("decisionDialogTitle").textContent = q
+          ? "Edit decision for Mel"
+          : "Ask Mel to decide";
+        $("decisionSubmit").textContent = q ? "Save changes" : "Send to Mel";
+        $("decisionStatus").textContent = "";
+        $("decisionDialog").showModal();
+      }
       // ---- Day plan: my project tasks due on the chosen date (overdue ones show on today) ----
       // Project tasks assigned to me with exactly this due date.
       function myProjectsDueOn(date) {
@@ -4261,10 +5075,13 @@
         if (view === "review") {
           renderRequests(holder);
           return;
+        } else if (view === "mel") {
+          renderDecisions(holder);
+          return;
         } else {
           const all = currentItems().filter(matches);
           const projectDue = projectDueMarkup(selected);
-          holder.innerHTML = projectDue + (all.length
+          holder.innerHTML = decisionBannerMarkup() + projectDue + (all.length
             ? '<div class="section-label">' +
               esc(dateLabel(selected)) +
               " · timed plan</div>" +
@@ -4302,6 +5119,7 @@
                 : "No recurring work scheduled for this date. Add a personal task, or choose a weekday.") +
               "</div>");
           bindProjectDue(holder);
+          bindDecisionShortcuts(holder);
         }
         holder.querySelectorAll(".task[data-key]").forEach((row) => {
           const key = row.dataset.key;
@@ -4447,6 +5265,25 @@
           );
       }
       function renderStats() {
+        if (view === "mel") {
+          const c = decisionCounts();
+          const weekAgo = new Date(Date.now() - 7 * 86400000).toISOString();
+          const doneWeek = allDecisions().filter(
+            (q) => q.status === "done" && (q.completed_at || "") >= weekAgo,
+          ).length;
+          $("stats").innerHTML = [
+            [c.forMel, "Waiting for Mel"],
+            [c.questions, "Questions for Ram"],
+            [c.toAction, "Decided · to action"],
+            [doneWeek, "Done in the last 7 days"],
+          ]
+            .map(
+              ([value, title]) =>
+                `<div class="stat"><b>${value}</b><span>${title}</span></div>`,
+            )
+            .join("");
+          return;
+        }
         if (view === "review") {
           const scoped = scopedRequests();
           const open = scoped.filter((q) => q.status !== "done");
@@ -4599,7 +5436,9 @@
               ? "Your week at a glance"
               : view === "review"
                 ? "Projects"
-                : "Recurring task library";
+                : view === "mel"
+                  ? "Mel Review"
+                  : "Recurring task library";
         $("panelMeta").textContent =
           view === "day"
             ? "Task slots use Gold Coast time; PH shows the Philippines equivalent (2 hours earlier). Progress stays with the Gold Coast date."
@@ -4607,13 +5446,36 @@
               ? "Open a day to work through its plan. Unfinished tasks stay on their original date."
               : view === "review"
                 ? "Every project and its tasks, shared by Ram and Mel. Anyone can add a task. Pick an owner (or “Assign to me”), post where it’s at, and set it to “Ready for Mel” when it’s finished."
-                : "Your recurring work, approved workflows and saved links.";
+                : view === "mel"
+                  ? isReviewer()
+                    ? "Decisions from the daily Clubworx Analysis. Read what Ram found, tap your answer, and Ram takes care of the rest in Clubworx."
+                    : "Anything from the Clubworx Analysis that needs Mel’s call. Send it here with clear options; when Mel answers, it comes back to you as the next step."
+                  : "Your recurring work, approved workflows and saved links.";
         document.querySelectorAll("[data-view]").forEach((b) => {
           b.classList.toggle("on", b.dataset.view === view);
           b.setAttribute("aria-pressed", b.dataset.view === view);
         });
-        document.body.classList.toggle("review-mode", view === "review");
-        $("addTask").textContent = "+ Add task";
+        document.body.classList.toggle(
+          "review-mode",
+          view === "review" || view === "mel",
+        );
+        $("addTask").textContent =
+          view === "mel" ? "+ Ask Mel to decide" : "+ Add task";
+        $("addTask").hidden = view === "mel" && isReviewer();
+        const dc = decisionCounts();
+        $("decisionCount").textContent = isReviewer()
+          ? dc.forMel
+            ? ` · ${dc.forMel} to decide`
+            : ""
+          : dc.toAction + dc.questions
+            ? ` · ${dc.toAction + dc.questions} for you`
+            : dc.forMel
+              ? ` · ${dc.forMel} with Mel`
+              : "";
+        $("decisionCount").classList.toggle(
+          "hot",
+          isReviewer() ? dc.forMel > 0 : dc.toAction + dc.questions > 0,
+        );
         const openCount = openRequests().length;
         const forMel = openRequests().filter((q) => q.status === "review").length;
         $("melCount").textContent =
@@ -4655,6 +5517,57 @@
       };
       $("search").oninput = renderList;
       $("statusFilter").onchange = renderList;
+      $("decisionYesNo").onclick = () => {
+        const f = $("decisionForm").elements;
+        f.option0.value = "Yes, go ahead";
+        f.option1.value = "No, leave it";
+        f.option2.value = "";
+      };
+      $("decisionForm").onsubmit = async (e) => {
+        e.preventDefault();
+        const form = $("decisionForm");
+        const f = form.elements;
+        const raw = [f.option0.value, f.option1.value, f.option2.value].map((v) => v.trim());
+        const options = raw.filter(Boolean);
+        if (options.length < 2) {
+          $("decisionStatus").textContent =
+            "Give Mel at least two options (or use “Fill in Yes / No”).";
+          return;
+        }
+        if (f.link.value && !safeUrl(f.link.value)) {
+          $("decisionStatus").textContent = "Use an http or https link.";
+          return;
+        }
+        // Map the ticked row onto the list without blank rows.
+        const picked = form.querySelector('input[name="recommended"]:checked');
+        const pickedText = picked ? raw[Number(picked.value)] : "";
+        const fields = {
+          topic: f.topic.value,
+          member: f.member.value,
+          link: f.link.value ? safeUrl(f.link.value) : "",
+          title: f.title.value.trim(),
+          found: f.found.value.trim(),
+          options,
+          recommended: pickedText ? options.indexOf(pickedText) : null,
+          dueDate: f.dueDate.value,
+          priority: f.priority.value,
+        };
+        const id = f.id.value;
+        const button = $("decisionSubmit");
+        button.disabled = true;
+        try {
+          const cloud = window.TaskCommandCloud || {};
+          if (id) await cloud.editDecision(id, fields);
+          else await cloud.addDecision(fields);
+          $("decisionDialog").close();
+          notify(id ? "Decision updated." : "Sent to Mel. You’ll see her answer in Mel Review.");
+        } catch (error) {
+          $("decisionStatus").textContent =
+            error.message || "Unable to send this to Mel.";
+        } finally {
+          button.disabled = false;
+        }
+      };
       $("requestForm").onsubmit = async (e) => {
         e.preventDefault();
         const f = $("requestForm").elements;
@@ -4744,6 +5657,10 @@
       $("addTask").onclick = () => {
         if (view === "review") {
           openRequestDialog();
+          return;
+        }
+        if (view === "mel") {
+          openDecisionDialog();
           return;
         }
         $("taskForm").reset();
