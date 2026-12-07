@@ -78,6 +78,10 @@
     accountButton.textContent = "Sign out";
     setLoginGate(false);
     setStatus("Cloud connected", "connected");
+    const syncNote = document.getElementById("syncNote");
+    if (syncNote)
+      syncNote.innerHTML =
+        "<strong>Cloud workspace:</strong> changes sync to the shared Task Command workspace.";
     document.getElementById("storageNote").textContent =
       "Saved locally and synced to the shared Task Command workspace.";
   }
@@ -320,13 +324,21 @@
 
       const ids = (tasks || []).map((row) => row.id);
       if (ids.length) {
-        const { data: occurrences, error: occurrenceError } = await client
-          .from("tc_task_occurrences")
-          .select(
-            "id,task_id,occurrence_date,status,planned_time,duration_minutes,priority,note,gates",
-          )
-          .in("task_id", ids);
-        if (occurrenceError) throw occurrenceError;
+        // Paged: Supabase caps a response at 1000 rows, and occurrences grow daily.
+        const occurrences = [];
+        for (let from = 0; ; from += 1000) {
+          const { data: page, error: occurrenceError } = await client
+            .from("tc_task_occurrences")
+            .select(
+              "id,task_id,occurrence_date,status,planned_time,duration_minutes,priority,note,gates",
+            )
+            .in("task_id", ids)
+            .order("id")
+            .range(from, from + 999);
+          if (occurrenceError) throw occurrenceError;
+          occurrences.push(...(page || []));
+          if (!page || page.length < 1000) break;
+        }
         const keysById = new Map(
           (tasks || []).map((row) => [row.id, row.client_key]),
         );
@@ -351,13 +363,18 @@
 
         const occurrenceIdList = (occurrences || []).map((row) => row.id);
         if (occurrenceIdList.length) {
-          const { data: reviews, error: reviewError } = await client
-            .from("tc_task_reviews")
-            .select(
-              "occurrence_id,status,note,requested_by,requested_at,reviewed_by,reviewed_at",
-            )
-            .in("occurrence_id", occurrenceIdList);
-          if (reviewError) throw reviewError;
+          // Batched: hundreds of ids in one ?in=() URL is too long and fails with 400.
+          const reviews = [];
+          for (let i = 0; i < occurrenceIdList.length; i += 100) {
+            const { data: batch, error: reviewError } = await client
+              .from("tc_task_reviews")
+              .select(
+                "occurrence_id,status,note,requested_by,requested_at,reviewed_by,reviewed_at",
+              )
+              .in("occurrence_id", occurrenceIdList.slice(i, i + 100));
+            if (reviewError) throw reviewError;
+            reviews.push(...(batch || []));
+          }
           const recordKeysByOccurrence = new Map(
             Array.from(occurrenceIds, ([key, id]) => [id, key]),
           );
